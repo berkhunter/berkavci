@@ -34,24 +34,37 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Üst Menü Çubuğu Canlı Saat
+     2. Üst Menü Çubuğu Canlı Saat & Analog Saat
      ------------------------------------------------------------------------ */
   const clockEl = document.getElementById('os-clock');
+  const hourHand = document.getElementById('clock-hour');
+  const minHand = document.getElementById('clock-min');
+  const secHand = document.getElementById('clock-sec');
+
   function updateClock() {
-    if (!clockEl) return;
     const now = new Date();
-    const formatted = new Intl.DateTimeFormat('tr-TR', {
-      weekday: 'short',
-      day: 'numeric',
-      month: 'short',
-      hour: '2-digit',
-      minute: '2-digit',
-    }).format(now);
-    clockEl.textContent = formatted;
-    clockEl.setAttribute('datetime', now.toISOString());
+    if (clockEl) {
+      const formatted = new Intl.DateTimeFormat('tr-TR', {
+        weekday: 'short',
+        day: 'numeric',
+        month: 'short',
+        hour: '2-digit',
+        minute: '2-digit',
+      }).format(now);
+      clockEl.textContent = formatted;
+      clockEl.setAttribute('datetime', now.toISOString());
+    }
+    if (hourHand && minHand && secHand) {
+      const secs = now.getSeconds();
+      const mins = now.getMinutes() + secs / 60;
+      const hrs = (now.getHours() % 12) + mins / 60;
+      secHand.style.transform = `rotate(${secs * 6}deg)`;
+      minHand.style.transform = `rotate(${mins * 6}deg)`;
+      hourHand.style.transform = `rotate(${hrs * 30}deg)`;
+    }
   }
   updateClock();
-  setInterval(updateClock, 30000);
+  setInterval(updateClock, 1000);
 
   /* ------------------------------------------------------------------------
      3. Masaüstü Klasör Seçimi & Önizleme

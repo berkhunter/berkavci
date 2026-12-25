@@ -297,17 +297,120 @@ a {
   flex: 1 1 auto;
   display: flex;
   flex-direction: column;
+  gap: 20px;
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+
+@media (min-width: 992px) {
+  .desktop-stage {
+    display: grid;
+    grid-template-columns: auto minmax(320px, 1fr) 96px;
+    align-items: start;
+    gap: 24px;
+    padding-top: 20px;
+  }
+}
+
+.desktop-left {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+  will-change: transform;
+}
+
+.widgets-top-row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .widgets-top-row {
+    flex-direction: row;
+    align-items: stretch;
+    width: auto;
+  }
+}
+
+/* Analog Saat Widget */
+.clock-widget {
+  width: 100%;
+  min-height: 146px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   justify-content: space-between;
-  padding-top: 24px;
-  padding-bottom: 16px;
-  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .clock-widget {
+    width: 146px;
+    height: 146px;
+    flex-shrink: 0;
+  }
+}
+
+.clock-city {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.analog-clock {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.clock-mark {
+  position: absolute;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.mark-12, .mark-6 { width: 2px; height: 6px; left: 50%; transform: translateX(-50%); }
+.mark-12 { top: 5px; }
+.mark-6 { bottom: 5px; }
+.mark-3, .mark-9 { height: 2px; width: 6px; top: 50%; transform: translateY(-50%); }
+.mark-3 { right: 5px; }
+.mark-9 { left: 5px; }
+
+.clock-hand {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  transform-origin: bottom center;
+  border-radius: 999px;
+}
+
+.hand-hour { width: 3px; height: 24px; margin-left: -1.5px; background: #111111; }
+.hand-min { width: 2px; height: 34px; margin-left: -1px; background: #222222; }
+.hand-sec { width: 1.5px; height: 38px; margin-left: -0.75px; background: #e11d48; }
+
+.clock-pin {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #e11d48;
 }
 
 /* Orta Tanıtım Başlığı */
 .hero-center {
   text-align: center;
-  margin: auto 0;
-  padding: 12px 0;
+  align-self: center;
+  padding: 8px 0;
   will-change: transform;
 }
 
@@ -684,10 +787,10 @@ body.is-ready .hero-line-3 {
 
 @media (min-width: 768px) {
   .folders-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 84px);
-    gap: 14px;
-    justify-content: end;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-end;
   }
 }
 
@@ -780,9 +883,11 @@ body.is-ready .hero-line-3 {
 }
 
 .folder-inspector {
-  padding: 12px 14px;
-  max-width: 310px;
+  padding: 10px 14px;
+  max-width: 440px;
   width: 100%;
+  margin: 18px auto 0;
+  text-align: left;
 }
 
 .inspector-head {

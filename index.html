@@ -60,8 +60,95 @@
 
     <!-- Masaüstü İçerik Alanı -->
     <div class="desktop-stage container-portfolio">
+      <!-- Sol Sütun: Saat + Şarkı, altında Hava Durumu, altında Bursa Polaroid -->
+      <div class="desktop-left" data-parallax="0.06">
+        <div class="widgets-top-row">
+          <!-- Analog Saat Widget (Bursa) -->
+          <section class="glass-widget clock-widget" aria-label="Bursa saati">
+            <span class="clock-city">BURSA</span>
+            <div class="analog-clock" aria-hidden="true">
+              <span class="clock-mark mark-12"></span>
+              <span class="clock-mark mark-3"></span>
+              <span class="clock-mark mark-6"></span>
+              <span class="clock-mark mark-9"></span>
+              <span id="clock-hour" class="clock-hand hand-hour"></span>
+              <span id="clock-min" class="clock-hand hand-min"></span>
+              <span id="clock-sec" class="clock-hand hand-sec"></span>
+              <span class="clock-pin"></span>
+            </div>
+          </section>
+
+          <!-- Minik Plak Çalar: Ferdi Özbeğen - Piyanist -->
+          <section class="glass-widget music-widget" aria-label="Plak çalar">
+            <div id="yt-player-host" class="visually-hidden" aria-hidden="true"></div>
+            <div class="music-cover-wrap">
+              <img src="assets/piyanist-cover.jpg" alt="Ferdi Özbeğen - Piyanist albüm kapağı" class="music-cover" width="96" height="96">
+              <div class="vinyl-disc" aria-hidden="true">
+                <span class="vinyl-center"></span>
+              </div>
+            </div>
+            <div class="music-meta">
+              <div class="music-badge-row">
+                <span class="music-pill">30 sn önizleme</span>
+                <span id="music-status" class="music-status">Hazır</span>
+              </div>
+              <h2 class="music-title">Piyanist</h2>
+              <p class="music-artist">Ferdi Özbeğen</p>
+              <div class="music-controls">
+                <button id="music-back" type="button" class="music-btn" aria-label="10 saniye geri">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 17l-5-5 5-5M18 17l-5-5 5-5" /></svg>
+                </button>
+                <button id="music-play" type="button" class="music-btn music-btn-play" aria-label="Piyanist parçasını çal veya duraklat" aria-pressed="false">
+                  <svg id="icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4" /></svg>
+                  <svg id="icon-pause" class="d-none" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" /><rect x="14" y="4" width="4" height="16" /></svg>
+                  <span id="music-play-label">Çal</span>
+                </button>
+                <button id="music-forward" type="button" class="music-btn" aria-label="10 saniye ileri">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 17l5-5-5-5M6 17l5-5-5-5" /></svg>
+                </button>
+              </div>
+              <div class="music-progress-row">
+                <span id="music-elapsed" class="music-time">0:00</span>
+                <div class="music-bar" aria-hidden="true">
+                  <div id="music-bar-fill" class="music-bar-fill"></div>
+                </div>
+                <span id="music-remaining" class="music-time">-0:30</span>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- 7 Günlük Bursa Hava Durumu -->
+        <section class="glass-widget weather-widget" aria-label="7 günlük Bursa hava durumu">
+          <div class="weather-header">
+            <div>
+              <span class="weather-city">Bursa</span>
+              <span class="weather-cond">Parçalı Bulutlu</span>
+            </div>
+            <span class="weather-now">14°</span>
+          </div>
+          <div class="weather-days">
+            <div class="weather-day"><span>Pzt</span><strong>14°</strong></div>
+            <div class="weather-day"><span>Sal</span><strong>16°</strong></div>
+            <div class="weather-day"><span>Çar</span><strong>12°</strong></div>
+            <div class="weather-day"><span>Per</span><strong>11°</strong></div>
+            <div class="weather-day"><span>Cum</span><strong>15°</strong></div>
+            <div class="weather-day"><span>Cmt</span><strong>17°</strong></div>
+            <div class="weather-day"><span>Paz</span><strong>16°</strong></div>
+          </div>
+        </section>
+
+        <!-- Polaroid Şehir Fotoğrafı -->
+        <figure class="glass-widget polaroid-widget" aria-label="Bursa polaroid fotoğrafı">
+          <div class="polaroid-frame">
+            <img src="assets/bursa-polaroid.jpg" alt="Bursa gün batımı manzarası" class="polaroid-img" width="150" height="150">
+          </div>
+          <figcaption class="polaroid-caption">Bursa, Aralık &apos;26</figcaption>
+        </figure>
+      </div>
+
       <!-- Orta Tanıtım Başlığı -->
-      <div class="hero-center" data-parallax="0.14">
+      <div class="hero-center" data-parallax="0.12">
         <h1 class="hero-title">
           <span class="hero-line hero-line-1">Ben Berk.</span>
           <span class="hero-line hero-line-2"><a href="#contact" class="hero-link">berk.hntr</a> ile dijital ürünler kuruyorum.</span>
@@ -69,116 +156,39 @@
         <p class="hero-subtitle hero-line hero-line-3">
           Mühendislik ile tasarım arasındaki çizgide; hızlı, erişilebilir ve karakter sahibi web deneyimleri, tasarım sistemleri ve yapay zeka destekli arayüzler geliştiriyorum.
         </p>
+        <!-- Seçili Klasör Önizleme Çubuğu -->
+        <div id="folder-inspector" class="glass-widget folder-inspector" aria-live="polite">
+          <div class="inspector-head">
+            <span id="inspector-tag" class="inspector-tag">Seçili Klasör</span>
+            <a id="inspector-link" href="#pillar-stack" class="inspector-link">Detaya git &rarr;</a>
+          </div>
+          <p id="inspector-desc" class="inspector-desc">Aurora UI — 48 bileşenli erişilebilir tasarım sistemi ve token motoru.</p>
+        </div>
       </div>
 
-      <!-- Masaüstü Klasörleri & Widgetlar -->
-      <div class="desktop-workspace row g-3 align-items-end justify-content-between">
-        <!-- Sol & Orta: Widgetlar -->
-        <div class="col-12 col-md-8 col-lg-7">
-          <div class="widgets-cluster" data-parallax="0.08">
-            <!-- Minik Plak Çalar: Ferdi Özbeğen - Piyanist -->
-            <section class="glass-widget music-widget" aria-label="Plak çalar">
-              <div id="yt-player-host" class="visually-hidden" aria-hidden="true"></div>
-              <div class="music-cover-wrap">
-                <img src="assets/piyanist-cover.jpg" alt="Ferdi Özbeğen - Piyanist albüm kapağı" class="music-cover" width="96" height="96">
-                <div class="vinyl-disc" aria-hidden="true">
-                  <span class="vinyl-center"></span>
-                </div>
-              </div>
-              <div class="music-meta">
-                <div class="music-badge-row">
-                  <span class="music-pill">30 sn önizleme</span>
-                  <span id="music-status" class="music-status">Hazır</span>
-                </div>
-                <h2 class="music-title">Piyanist</h2>
-                <p class="music-artist">Ferdi Özbeğen</p>
-                <div class="music-controls">
-                  <button id="music-back" type="button" class="music-btn" aria-label="10 saniye geri">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 17l-5-5 5-5M18 17l-5-5 5-5" /></svg>
-                  </button>
-                  <button id="music-play" type="button" class="music-btn music-btn-play" aria-label="Piyanist parçasını çal veya duraklat" aria-pressed="false">
-                    <svg id="icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4" /></svg>
-                    <svg id="icon-pause" class="d-none" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" /><rect x="14" y="4" width="4" height="16" /></svg>
-                    <span id="music-play-label">Çal</span>
-                  </button>
-                  <button id="music-forward" type="button" class="music-btn" aria-label="10 saniye ileri">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 17l5-5-5-5M6 17l5-5-5-5" /></svg>
-                  </button>
-                </div>
-                <div class="music-progress-row">
-                  <span id="music-elapsed" class="music-time">0:00</span>
-                  <div class="music-bar" aria-hidden="true">
-                    <div id="music-bar-fill" class="music-bar-fill"></div>
-                  </div>
-                  <span id="music-remaining" class="music-time">-0:30</span>
-                </div>
-              </div>
-            </section>
-
-            <!-- 7 Günlük Bursa Hava Durumu -->
-            <section class="glass-widget weather-widget" aria-label="7 günlük Bursa hava durumu">
-              <div class="weather-header">
-                <div>
-                  <span class="weather-city">Bursa</span>
-                  <span class="weather-cond">Parçalı Bulutlu</span>
-                </div>
-                <span class="weather-now">14°</span>
-              </div>
-              <div class="weather-days">
-                <div class="weather-day"><span>Pzt</span><strong>14°</strong></div>
-                <div class="weather-day"><span>Sal</span><strong>16°</strong></div>
-                <div class="weather-day"><span>Çar</span><strong>12°</strong></div>
-                <div class="weather-day"><span>Per</span><strong>11°</strong></div>
-                <div class="weather-day"><span>Cum</span><strong>15°</strong></div>
-                <div class="weather-day"><span>Cmt</span><strong>17°</strong></div>
-                <div class="weather-day"><span>Paz</span><strong>16°</strong></div>
-              </div>
-            </section>
-
-            <!-- Polaroid Şehir Fotoğrafı -->
-            <figure class="glass-widget polaroid-widget" aria-label="Bursa polaroid fotoğrafı">
-              <div class="polaroid-frame">
-                <img src="assets/bursa-polaroid.jpg" alt="Bursa gün batımı manzarası" class="polaroid-img" width="150" height="150">
-              </div>
-              <figcaption class="polaroid-caption">Bursa, Aralık &apos;26</figcaption>
-            </figure>
-          </div>
-        </div>
-
-        <!-- Sağ: Masaüstü Proje Klasörleri -->
-        <div class="col-12 col-md-4 col-lg-5">
-          <div class="folders-area" data-parallax="0.10">
-            <div class="folders-grid" role="list" aria-label="Proje klasörleri">
-              <button type="button" class="desktop-folder is-selected" data-folder="aurora" role="listitem" aria-pressed="true">
-                <span class="folder-icon" aria-hidden="true"></span>
-                <span class="folder-label">Aurora UI</span>
-              </button>
-              <button type="button" class="desktop-folder" data-folder="kinetix" role="listitem" aria-pressed="false">
-                <span class="folder-icon" aria-hidden="true"></span>
-                <span class="folder-label">Kinetix AI</span>
-              </button>
-              <button type="button" class="desktop-folder" data-folder="bursa-transit" role="listitem" aria-pressed="false">
-                <span class="folder-icon" aria-hidden="true"></span>
-                <span class="folder-label">Bursa Rota</span>
-              </button>
-              <button type="button" class="desktop-folder" data-folder="atelier" role="listitem" aria-pressed="false">
-                <span class="folder-icon" aria-hidden="true"></span>
-                <span class="folder-label">Atelier DS</span>
-              </button>
-              <button type="button" class="desktop-folder" data-folder="pulse" role="listitem" aria-pressed="false">
-                <span class="folder-icon" aria-hidden="true"></span>
-                <span class="folder-label">Pulse Lab</span>
-              </button>
-            </div>
-            <!-- Seçili Klasör Önizleme Çubuğu -->
-            <div id="folder-inspector" class="glass-widget folder-inspector" aria-live="polite">
-              <div class="inspector-head">
-                <span id="inspector-tag" class="inspector-tag">Seçili Klasör</span>
-                <a id="inspector-link" href="#pillar-stack" class="inspector-link">Detaya git &rarr;</a>
-              </div>
-              <p id="inspector-desc" class="inspector-desc">Aurora UI — 48 bileşenli erişilebilir tasarım sistemi ve token motoru.</p>
-            </div>
-          </div>
+      <!-- Sağ Sütun: Üst Üste Sıralı Mavi Masaüstü Klasörleri -->
+      <div class="folders-area" data-parallax="0.08">
+        <div class="folders-grid" role="list" aria-label="Proje klasörleri">
+          <button type="button" class="desktop-folder is-selected" data-folder="aurora" role="listitem" aria-pressed="true">
+            <span class="folder-icon" aria-hidden="true"></span>
+            <span class="folder-label">Aurora UI</span>
+          </button>
+          <button type="button" class="desktop-folder" data-folder="kinetix" role="listitem" aria-pressed="false">
+            <span class="folder-icon" aria-hidden="true"></span>
+            <span class="folder-label">Kinetix AI</span>
+          </button>
+          <button type="button" class="desktop-folder" data-folder="bursa-transit" role="listitem" aria-pressed="false">
+            <span class="folder-icon" aria-hidden="true"></span>
+            <span class="folder-label">Bursa Rota</span>
+          </button>
+          <button type="button" class="desktop-folder" data-folder="atelier" role="listitem" aria-pressed="false">
+            <span class="folder-icon" aria-hidden="true"></span>
+            <span class="folder-label">Atelier DS</span>
+          </button>
+          <button type="button" class="desktop-folder" data-folder="pulse" role="listitem" aria-pressed="false">
+            <span class="folder-icon" aria-hidden="true"></span>
+            <span class="folder-label">Pulse Lab</span>
+          </button>
         </div>
       </div>
     </div>
