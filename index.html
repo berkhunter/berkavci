@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>berk.hntr — Creative Front-End &amp; Product</title>
+  <meta name="description" content="berk.hntr kişisel portfolyo: dijital ürünler, arayüz mühendisliği ve etkileşimli deneyimler.">
+
+  <!-- Fonts: Bricolage Grotesque (Primary), JetBrains Mono (Code/Editor), Caveat (Polaroid & Signature) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Caveat:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3.9 (Only for Grid System) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+
+  <!-- Custom Visual Identity -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+  <!-- Tipografik Açılış Ekranı -->
+  <div id="intro-overlay" class="intro-overlay" role="dialog" aria-modal="true" aria-label="Giriş ekranı">
+    <div class="intro-inner">
+      <p class="intro-kicker">KİŞİSEL PORTFOLYO &bull; 2026</p>
+      <h2 class="intro-brand" aria-label="berk.hntr">
+        <span>berk</span><span class="intro-dot">.</span><span>hntr</span>
+      </h2>
+      <p class="intro-sub">Arayüz mühendisliği, ürün tasarımı ve yaşayan dijital masaüstü deneyimleri.</p>
+      <button id="intro-enter-btn" type="button" class="intro-cta">
+        <span>Keşfet</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Sol Kenar Sabit Rozet (Hero geçilince görünür) -->
+  <a href="#trophies" id="award-ribbon" class="award-ribbon" aria-label="Öne Çıkan Portfolyo 2026">
+    <span class="ribbon-mark">B.</span>
+    <span class="ribbon-label">Seçki &apos;26</span>
+  </a>
+
+  <!-- Hero: İşletim Sistemi Masaüstü -->
+  <header id="hero-desktop" class="hero-desktop">
+    <!-- Üst Menü Çubuğu -->
+    <div class="os-menubar">
+      <div class="os-menubar-left">
+        <span class="os-apple-mark" aria-hidden="true">BH</span>
+        <strong class="os-brand">berk.hntr</strong>
+        <span class="os-role">Creative Front-End &amp; Product</span>
+      </div>
+      <div class="os-menubar-right">
+        <span class="os-location">Bursa, TR</span>
+        <time id="os-clock" class="os-clock" datetime="">Cum, 25 Ara 19:45</time>
+      </div>
+    </div>
+
+    <!-- Masaüstü İçerik Alanı -->
+    <div class="desktop-stage container-portfolio">
+      <!-- Orta Tanıtım Başlığı -->
+      <div class="hero-center" data-parallax="0.14">
+        <h1 class="hero-title">
+          <span class="hero-line hero-line-1">Ben Berk.</span>
+          <span class="hero-line hero-line-2"><a href="#contact" class="hero-link">berk.hntr</a> ile dijital ürünler kuruyorum.</span>
+        </h1>
+        <p class="hero-subtitle hero-line hero-line-3">
+          Mühendislik ile tasarım arasındaki çizgide; hızlı, erişilebilir ve karakter sahibi web deneyimleri, tasarım sistemleri ve yapay zeka destekli arayüzler geliştiriyorum.
+        </p>
+      </div>
+
+      <!-- Masaüstü Klasörleri & Widgetlar -->
+      <div class="desktop-workspace row g-3 align-items-end justify-content-between">
+        <!-- Sol & Orta: Widgetlar -->
+        <div class="col-12 col-md-8 col-lg-7">
+          <div class="widgets-cluster" data-parallax="0.08">
+            <!-- Minik Plak Çalar: Ferdi Özbeğen - Piyanist -->
+            <section class="glass-widget music-widget" aria-label="Plak çalar">
+              <div id="yt-player-host" class="visually-hidden" aria-hidden="true"></div>
+              <div class="music-cover-wrap">
+                <img src="assets/piyanist-cover.jpg" alt="Ferdi Özbeğen - Piyanist albüm kapağı" class="music-cover" width="96" height="96">
+                <div class="vinyl-disc" aria-hidden="true">
+                  <span class="vinyl-center"></span>
+                </div>
+              </div>
+              <div class="music-meta">
+                <div class="music-badge-row">
+                  <span class="music-pill">30 sn önizleme</span>
+                  <span id="music-status" class="music-status">Hazır</span>
+                </div>
+                <h2 class="music-title">Piyanist</h2>
+                <p class="music-artist">Ferdi Özbeğen</p>
+                <div class="music-controls">
+                  <button id="music-back" type="button" class="music-btn" aria-label="10 saniye geri">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 17l-5-5 5-5M18 17l-5-5 5-5" /></svg>
+                  </button>
+                  <button id="music-play" type="button" class="music-btn music-btn-play" aria-label="Piyanist parçasını çal veya duraklat" aria-pressed="false">
+                    <svg id="icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4" /></svg>
+                    <svg id="icon-pause" class="d-none" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" /><rect x="14" y="4" width="4" height="16" /></svg>
+                    <span id="music-play-label">Çal</span>
+                  </button>
+                  <button id="music-forward" type="button" class="music-btn" aria-label="10 saniye ileri">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 17l5-5-5-5M6 17l5-5-5-5" /></svg>
+                  </button>
+                </div>
+                <div class="music-progress-row">
+                  <span id="music-elapsed" class="music-time">0:00</span>
+                  <div class="music-bar" aria-hidden="true">
+                    <div id="music-bar-fill" class="music-bar-fill"></div>
+                  </div>
+                  <span id="music-remaining" class="music-time">-0:30</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- 7 Günlük Bursa Hava Durumu -->
+            <section class="glass-widget weather-widget" aria-label="7 günlük Bursa hava durumu">
+              <div class="weather-header">
+                <div>
+                  <span class="weather-city">Bursa</span>
+                  <span class="weather-cond">Parçalı Bulutlu</span>
+                </div>
+                <span class="weather-now">14°</span>
+              </div>
+              <div class="weather-days">
+                <div class="weather-day"><span>Pzt</span><strong>14°</strong></div>
+                <div class="weather-day"><span>Sal</span><strong>16°</strong></div>
+                <div class="weather-day"><span>Çar</span><strong>12°</strong></div>
+                <div class="weather-day"><span>Per</span><strong>11°</strong></div>
+                <div class="weather-day"><span>Cum</span><strong>15°</strong></div>
+                <div class="weather-day"><span>Cmt</span><strong>17°</strong></div>
+                <div class="weather-day"><span>Paz</span><strong>16°</strong></div>
+              </div>
+            </section>
+
+            <!-- Polaroid Şehir Fotoğrafı -->
+            <figure class="glass-widget polaroid-widget" aria-label="Bursa polaroid fotoğrafı">
+              <div class="polaroid-frame">
+                <img src="assets/bursa-polaroid.jpg" alt="Bursa gün batımı manzarası" class="polaroid-img" width="150" height="150">
+              </div>
+              <figcaption class="polaroid-caption">Bursa, Aralık &apos;26</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Sağ: Masaüstü Proje Klasörleri -->
+        <div class="col-12 col-md-4 col-lg-5">
+          <div class="folders-area" data-parallax="0.10">
+            <div class="folders-grid" role="list" aria-label="Proje klasörleri">
+              <button type="button" class="desktop-folder is-selected" data-folder="aurora" role="listitem" aria-pressed="true">
+                <span class="folder-icon" aria-hidden="true"></span>
+                <span class="folder-label">Aurora UI</span>
+              </button>
+              <button type="button" class="desktop-folder" data-folder="kinetix" role="listitem" aria-pressed="false">
+                <span class="folder-icon" aria-hidden="true"></span>
+                <span class="folder-label">Kinetix AI</span>
+              </button>
+              <button type="button" class="desktop-folder" data-folder="bursa-transit" role="listitem" aria-pressed="false">
+                <span class="folder-icon" aria-hidden="true"></span>
+                <span class="folder-label">Bursa Rota</span>
+              </button>
+              <button type="button" class="desktop-folder" data-folder="atelier" role="listitem" aria-pressed="false">
+                <span class="folder-icon" aria-hidden="true"></span>
+                <span class="folder-label">Atelier DS</span>
+              </button>
+              <button type="button" class="desktop-folder" data-folder="pulse" role="listitem" aria-pressed="false">
+                <span class="folder-icon" aria-hidden="true"></span>
+                <span class="folder-label">Pulse Lab</span>
+              </button>
+            </div>
+            <!-- Seçili Klasör Önizleme Çubuğu -->
+            <div id="folder-inspector" class="glass-widget folder-inspector" aria-live="polite">
+              <div class="inspector-head">
+                <span id="inspector-tag" class="inspector-tag">Seçili Klasör</span>
+                <a id="inspector-link" href="#pillar-stack" class="inspector-link">Detaya git &rarr;</a>
+              </div>
+              <p id="inspector-desc" class="inspector-desc">Aurora UI — 48 bileşenli erişilebilir tasarım sistemi ve token motoru.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Yüzen Dock / Hero Sonrası Sticky Navigasyon -->
+  <nav id="floating-dock" class="floating-dock-wrap" aria-label="Ana gezinme">
+    <div class="floating-dock">
+      <a href="#hero-desktop" class="dock-item" data-section="hero-desktop" aria-label="Ana Sayfa">
+        <span class="dock-tooltip">Ana Sayfa</span>
+        <span class="dock-squircle dock-home">B</span>
+        <span class="dock-nav-text">Masaüstü</span>
+      </a>
+      <a href="#trophies" class="dock-item" data-section="trophies" aria-label="Trophies">
+        <span class="dock-tooltip">Trophies</span>
+        <span class="dock-squircle dock-trophies">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l2.2 5.6L20 10l-5.8 2.2L12 18l-2.2-5.8L4 10l5.8-1.4L12 3z" /></svg>
+        </span>
+        <span class="dock-nav-text">Trophies</span>
+      </a>
+      <a href="#press" class="dock-item" data-section="press" aria-label="Basında">
+        <span class="dock-tooltip">Basında</span>
+        <span class="dock-squircle dock-press">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M7 8h10M7 12h6M7 16h8" /></svg>
+        </span>
+        <span class="dock-nav-text">Basın</span>
+      </a>
+      <a href="#pillar-stack" class="dock-item" data-section="pillar-stack" aria-label="Süper Güçler">
+        <span class="dock-tooltip">Süper Güçler</span>
+        <span class="dock-squircle dock-work">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z" /></svg>
+        </span>
+        <span class="dock-nav-text">Süper Güçler</span>
+      </a>
+      <a href="#archives" class="dock-item" data-section="archives" aria-label="Arşivler">
+        <span class="dock-tooltip">Arşivler</span>
+        <span class="dock-squircle dock-archives">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" /></svg>
+        </span>
+        <span class="dock-nav-text">Arşivler</span>
+      </a>
+      <a href="#about" class="dock-item" data-section="about" aria-label="about-me.txt">
+        <span class="dock-tooltip">about-me.txt</span>
+        <span class="dock-squircle dock-about">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-8.5C.5 9.2 2.4 5 6.3 5c2.2 0 3.7 1.2 4.7 2.6C12 6.2 13.5 5 15.7 5c3.9 0 5.8 4.2 3.8 7.5C19 16.5 12 21 12 21z" /></svg>
+        </span>
+        <span class="dock-nav-text">Hakkımda</span>
+      </a>
+      <a href="#contact" class="dock-item" data-section="contact" aria-label="İletişim">
+        <span class="dock-tooltip">İletişim</span>
+        <span class="dock-squircle dock-contact">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
+        </span>
+        <span class="dock-nav-text">İletişim</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Ana İçerik (Hero üzerine kayar) -->
+  <main class="site-main">
+    <!-- 1. Trophies (Küçük Kartlardan Oluşan Izgara) -->
+    <section id="trophies" class="section-white">
+      <div class="container-portfolio">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">ÖNE ÇIKANLAR</span>
+          <h2 class="section-title">Trophies</h2>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-2-4">
+            <article class="trophy-card reveal">
+              <span class="trophy-year">2026</span>
+              <h3 class="trophy-title">Web Tasarım Seçkisi</h3>
+              <p class="trophy-meta">1.800+ aktif geliştirici tarafından incelenen açık kaynak tasarım sistemi.</p>
+            </article>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-2-4">
+            <article class="trophy-card reveal">
+              <span class="trophy-year">2025</span>
+              <h3 class="trophy-title">Tasarım Topluluğu</h3>
+              <p class="trophy-meta">Bursa &amp; İstanbul bağımsız tasarımcılar buluşması eş kurucusu.</p>
+            </article>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4 col-xl-2-4">
+            <article class="trophy-card reveal">
+              <span class="trophy-year">2024</span>
+              <h3 class="trophy-title">Teknik Yazarlık</h3>
+              <p class="trophy-meta">CSS mimarisi ve mikro etkileşimler üzerine 95K+ okunan seri.</p>
+            </article>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-6 col-xl-2-4">
+            <article class="trophy-card reveal">
+              <span class="trophy-year">2024</span>
+              <h3 class="trophy-title">Kitap İnceleme</h3>
+              <p class="trophy-meta">Modern Front-End Mühendisliği kitabı teknik editörlüğü.</p>
+            </article>
+          </div>
+          <div class="col-12 col-sm-12 col-lg-6 col-xl-2-4">
+            <article class="trophy-card reveal">
+              <span class="trophy-year">2023</span>
+              <h3 class="trophy-title">Hackathon Jürisi</h3>
+              <p class="trophy-meta">Üniversite ve girişim odaklı 4 ürün maratonunda tasarım jürisi.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Basın Referans Şeridi (Sonsuz Marquee: Hover & Klavye Odağında Durur) -->
+    <section id="press" class="section-surface">
+      <div class="container-portfolio">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">BASIN &amp; REFERANSLAR</span>
+          <h2 class="section-title">Basında</h2>
+        </div>
+      </div>
+
+      <div class="marquee-shell" aria-label="Basın referans şeridi">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <article class="press-card">
+              <span class="press-outlet">TechTR</span>
+              <p class="press-quote">&ldquo;Masaüstü metaforunu erişilebilir web standartlarıyla buluşturan nadir portfolyolardan biri.&rdquo;</p>
+              <a href="#archives" class="press-link">Haberi oku &#8599;</a>
+            </article>
+            <article class="press-card">
+              <span class="press-outlet">Dijital Stüdyo</span>
+              <p class="press-quote">&ldquo;berk.hntr imzalı Aurora UI, ekip içi teslim sürelerini yarıya indirdi.&rdquo;</p>
+              <a href="#archives" class="press-link">Haberi oku &#8599;</a>
+            </article>
+            <article class="press-card">
+              <span class="press-outlet">WebCraft</span>
+              <p class="press-quote">&ldquo;Sıfır scroll-jacking ile akıcı sticky hikaye anlatımı nasıl yapılır sorusunun yanıtı.&rdquo;</p>
+              <a href="#archives" class="press-link">Haberi oku &#8599;</a>
+            </article>
+            <article class="press-card">
+              <span class="press-outlet">Ürün Notları</span>
+              <p class="press-quote">&ldquo;Tasarım sisteminden üretime uzanan süreçte yalın ama cesur bir mühendislik yaklaşımı.&rdquo;</p>
+              <a href="#archives" class="press-link">Haberi oku &#8599;</a>
+            </article>
+          </div>
+          <!-- Kesintisiz döngü için kopya grup -->
+          <div class="marquee-group" aria-hidden="true">
+            <article class="press-card">
+              <span class="press-outlet">TechTR</span>
+              <p class="press-quote">&ldquo;Masaüstü metaforunu erişilebilir web standartlarıyla buluşturan nadir portfolyolardan biri.&rdquo;</p>
+              <a href="#archives" class="press-link" tabindex="-1">Haberi oku &#8599;</a>
+            </article>
+            <article class="press-card">
+              <span class="press-outlet">Dijital Stüdyo</span>
+              <p class="press-quote">&ldquo;berk.hntr imzalı Aurora UI, ekip içi teslim sürelerini yarıya indirdi.&rdquo;</p>
+              <a href="#archives" class="press-link" tabindex="-1">Haberi oku &#8599;</a>
+            </article>
+            <article class="press-card">
+              <span class="press-outlet">WebCraft</span>
+              <p class="press-quote">&ldquo;Sıfır scroll-jacking ile akıcı sticky hikaye anlatımı nasıl yapılır sorusunun yanıtı.&rdquo;</p>
+              <a href="#archives" class="press-link" tabindex="-1">Haberi oku &#8599;</a>
+            </article>
+            <article class="press-card">
+              <span class="press-outlet">Ürün Notları</span>
+              <p class="press-quote">&ldquo;Tasarım sisteminden üretime uzanan süreçte yalın ama cesur bir mühendislik yaklaşımı.&rdquo;</p>
+              <a href="#archives" class="press-link" tabindex="-1">Haberi oku &#8599;</a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Dört "Süper Güç" Modülü (Üst Üste Binen Sticky Klasör Kartları) -->
+    <section id="pillar-stack" class="pillar-stack">
+      <!-- Kart 1 -->
+      <article class="pillar-card pillar-1">
+        <div class="pillar-tab">TASARIM SİSTEMİ</div>
+        <div class="pillar-body container-portfolio">
+          <div class="row g-4 align-items-center h-100">
+            <div class="col-12 col-md-6">
+              <span class="pillar-num">SÜPER GÜÇ Nº1</span>
+              <h2 class="pillar-title">Ölçeklenebilir Arayüz Mimarisi</h2>
+              <p class="pillar-desc">Figma token&apos;larından doğrudan CSS değişkenlerine akan, erişilebilir ve tutarlı bileşen kütüphaneleri kuruyorum.</p>
+              <a href="#archives" class="pillar-cta">Aurora UI Vakası &rarr;</a>
+            </div>
+            <div class="col-12 col-md-6">
+              <div class="legal-pad">
+                <div class="legal-pad-header">Temel Metrikler</div>
+                <ul class="legal-pad-list">
+                  <li><strong>48</strong><span>Üretime hazır WCAG uyumlu bileşen</span></li>
+                  <li><strong>%54</strong><span>Ön yüz geliştirme süresinde hızlanma</span></li>
+                  <li><strong>0 ms</strong><span>Çalışma zamanı stil hesaplama maliyeti</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Kart 2 -->
+      <article class="pillar-card pillar-2">
+        <div class="pillar-tab">ÜRÜN &amp; UX</div>
+        <div class="pillar-body container-portfolio">
+          <div class="row g-4 align-items-center h-100">
+            <div class="col-12 col-md-6">
+              <span class="pillar-num">SÜPER GÜÇ Nº2</span>
+              <h2 class="pillar-title">Sürtünmesiz Kullanıcı Akışları</h2>
+              <p class="pillar-desc">Karmaşık SaaS panellerini net hiyerarşi, klavye kısayolları ve mikro etkileşimlerle sezgisel hale getiriyorum.</p>
+              <a href="#archives" class="pillar-cta">Kinetix AI Vakası &rarr;</a>
+            </div>
+            <div class="col-12 col-md-6">
+              <div class="legal-pad">
+                <div class="legal-pad-header">Temel Metrikler</div>
+                <ul class="legal-pad-list">
+                  <li><strong>%38</strong><span>İlk oturumda görev tamamlama artışı</span></li>
+                  <li><strong>1.4 sn</strong><span>Ortalama etkileşimli açılış süresi (TTI)</span></li>
+                  <li><strong>4.9/5</strong><span>Kullanıcı memnuniyeti skoru</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Kart 3 -->
+      <article class="pillar-card pillar-3">
+        <div class="pillar-tab">MÜHENDİSLİK</div>
+        <div class="pillar-body container-portfolio">
+          <div class="row g-4 align-items-center h-100">
+            <div class="col-12 col-md-6">
+              <span class="pillar-num">SÜPER GÜÇ Nº3</span>
+              <h2 class="pillar-title">Yüksek Performanslı Ön Yüz</h2>
+              <p class="pillar-desc">Saf CSS ve modern tarayıcı API&apos;leriyle 60 FPS animasyonlar, sıfır layout shift ve temiz kod tabanları yazıyorum.</p>
+              <a href="#archives" class="pillar-cta">Bursa Rota Vakası &rarr;</a>
+            </div>
+            <div class="col-12 col-md-6">
+              <div class="legal-pad">
+                <div class="legal-pad-header">Temel Metrikler</div>
+                <ul class="legal-pad-list">
+                  <li><strong>99</strong><span>Lighthouse Performans &amp; Erişilebilirlik</span></li>
+                  <li><strong>0.00</strong><span>Cumulative Layout Shift (CLS)</span></li>
+                  <li><strong>18 KB</strong><span>Gzip sıkıştırılmış toplam varlık boyutu</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Kart 4 -->
+      <article class="pillar-card pillar-4">
+        <div class="pillar-tab">PROTOTİPLEME</div>
+        <div class="pillar-body container-portfolio">
+          <div class="row g-4 align-items-center h-100">
+            <div class="col-12 col-md-6">
+              <span class="pillar-num">SÜPER GÜÇ Nº4</span>
+              <h2 class="pillar-title">Fikirden Canlı Ürüne Hız</h2>
+              <p class="pillar-desc">Statik maketler yerine tarayıcıda çalışan gerçek prototiplerle ürün kararlarını günler içinde doğruluyorum.</p>
+              <a href="#archives" class="pillar-cta">Pulse Lab Vakası &rarr;</a>
+            </div>
+            <div class="col-12 col-md-6">
+              <div class="legal-pad">
+                <div class="legal-pad-header">Temel Metrikler</div>
+                <ul class="legal-pad-list">
+                  <li><strong>72 sa</strong><span>Konseptten canlı test edilebilir prototipe</span></li>
+                  <li><strong>14+</strong><span>Canlıya alınan ürün ve deneyim</span></li>
+                  <li><strong>%100</strong><span>Mobil ve masaüstü responsive kapsamı</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 4. Arşivler (Yıl, Kategori ve Kısa Açıklamalı Liste) -->
+    <section id="archives" class="section-white border-top-hairline">
+      <div class="container-portfolio">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">2020 — 2026</span>
+          <h2 class="section-title">Arşivler</h2>
+        </div>
+
+        <div class="archives-list">
+          <a href="#contact" class="archive-row reveal">
+            <span class="archive-year">2026</span>
+            <span class="archive-name">Aurora UI</span>
+            <span class="archive-cat">Tasarım Sistemi</span>
+            <span class="archive-desc">Çok markalı web uygulamaları için token tabanlı bileşen mimarisi.</span>
+          </a>
+          <a href="#contact" class="archive-row reveal">
+            <span class="archive-year">2025</span>
+            <span class="archive-name">Kinetix AI</span>
+            <span class="archive-cat">Ürün Arayüzü</span>
+            <span class="archive-desc">Gerçek zamanlı akış ve prompt çalışma alanı tasarımı.</span>
+          </a>
+          <a href="#contact" class="archive-row reveal">
+            <span class="archive-year">2024</span>
+            <span class="archive-name">Bursa Rota</span>
+            <span class="archive-cat">Harita &amp; Mobil Web</span>
+            <span class="archive-desc">Şehir içi ulaşım ve kültürel duraklar için hafif PWA deneyimi.</span>
+          </a>
+          <a href="#contact" class="archive-row reveal">
+            <span class="archive-year">2023</span>
+            <span class="archive-name">Atelier DS</span>
+            <span class="archive-cat">Editoryal Web</span>
+            <span class="archive-desc">Mimarlık stüdyosu için grid odaklı portfolyo ve vaka sunumu.</span>
+          </a>
+          <a href="#contact" class="archive-row reveal">
+            <span class="archive-year">2022</span>
+            <span class="archive-name">Pulse Lab</span>
+            <span class="archive-cat">Veri Görselleştirme</span>
+            <span class="archive-desc">Finansal telemetri ve anlık metrik izleme paneli.</span>
+          </a>
+          <a href="#contact" class="archive-row reveal">
+            <span class="archive-year">2020</span>
+            <span class="archive-name">Mono Notes</span>
+            <span class="archive-cat">Açık Kaynak</span>
+            <span class="archive-desc">Klavye öncelikli, yerel depolamalı minimalist markdown defteri.</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. about-me.txt (macOS Metin Editörü Penceresi: Dün / Bugün / Gelecek) -->
+    <section id="about" class="section-white">
+      <div class="container-portfolio">
+        <div class="textedit-window reveal">
+          <div class="textedit-titlebar">
+            <div class="traffic-lights" aria-hidden="true">
+              <span class="tl-red"></span>
+              <span class="tl-yellow"></span>
+              <span class="tl-green"></span>
+            </div>
+            <span class="textedit-filename">about-me.txt</span>
+            <span class="textedit-spacer" aria-hidden="true"></span>
+          </div>
+
+          <div class="textedit-body">
+            <div class="row g-4">
+              <div class="col-12 col-md-6">
+                <h3 class="txt-heading">DÜN</h3>
+                <p class="txt-copy">
+                  İlk satır HTML&apos;imi tarayıcıda görüntülediğim günden beri, piksel hassasiyetiyle çalışan arayüzlerin peşindeyim. Ajanslarda ve ürün ekiplerinde sıfırdan onlarca web deneyimi yayına aldım.
+                </p>
+              </div>
+              <div class="col-12 col-md-6">
+                <h3 class="txt-heading">BUGÜN</h3>
+                <p class="txt-copy">
+                  Bursa&apos;dan dünya genelindeki ekiplerle <strong>berk.hntr</strong> çatısı altında çalışıyor; tasarım sistemleri, etkileşimli ürünler ve performans odaklı front-end mimarileri geliştiriyorum.
+                </p>
+              </div>
+            </div>
+
+            <div class="txt-future-wrap">
+              <button id="future-toggle" type="button" class="txt-future-btn" aria-expanded="false" aria-controls="future-panel">
+                <span>GELECEK</span>
+                <span id="future-plus" class="txt-plus">+</span>
+              </button>
+              <div id="future-panel" class="txt-future-panel" hidden>
+                <p class="txt-copy mb-0">
+                  İnsanların kullandıkça gülümsediği, yapay zeka ile zanaatkar ön yüz mühendisliğini buluşturan bağımsız dijital ürünler üretmeye devam etmek.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. İletişim, İmza ve Rozet Alanı -->
+    <footer id="contact" class="section-white border-top-hairline">
+      <div class="container-portfolio">
+        <div class="row g-5 align-items-start justify-content-between">
+          <!-- Sol: Marka & İmza -->
+          <div class="col-12 col-lg-4">
+            <div class="footer-brand-badge">B</div>
+            <h2 class="footer-brand-name">berk.hntr</h2>
+            <p class="footer-tagline">Tasarım odaklı senior front-end geliştirici.</p>
+            <p class="footer-signature" aria-label="İmza">Berk H.</p>
+          </div>
+
+          <!-- Orta: Büyük Satırlar Halinde İletişim Linkleri -->
+          <div class="col-12 col-lg-4">
+            <ul class="contact-big-links">
+              <li><a href="mailto:hello@berkhntr.dev">E-posta <span>&rarr;</span></a></li>
+              <li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn <span>&rarr;</span></a></li>
+              <li><a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub <span>&rarr;</span></a></li>
+              <li><a href="https://x.com" target="_blank" rel="noopener noreferrer">X (Twitter) <span>&rarr;</span></a></li>
+              <li><a href="#hero-desktop">Masaüstüne Dön <span>&uarr;</span></a></li>
+            </ul>
+          </div>
+
+          <!-- Sağ: Rozet Alanı -->
+          <div class="col-12 col-lg-4">
+            <div class="badges-grid" aria-label="Ödül ve rozetler">
+              <div class="award-seal"><span>En İyi UI<br>2026</span></div>
+              <div class="award-seal"><span>En İyi UX<br>2026</span></div>
+              <div class="award-seal"><span>Özel<br>Takdir</span></div>
+              <div class="award-seal"><span>Yılın<br>Seçkisi</span></div>
+            </div>
+            <p class="footer-copy">&copy; 2026 berk.hntr &mdash; Tüm hakları saklıdır.</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>
