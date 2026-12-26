@@ -122,9 +122,10 @@
   });
 
   /* ------------------------------------------------------------------------
-     4. Minik Plak Çalar: Ferdi Özbeğen - Piyanist (30 sn Önizleme, Tıklayınca Çalar)
+     4. Minik Plak Çalar: Ferdi Özbeğen - Piyanist (30 sn Önizleme, HTML Audio)
      ------------------------------------------------------------------------ */
   const musicWidget = document.querySelector('.music-widget');
+  const audioEl = document.getElementById('music-audio');
   const playBtn = document.getElementById('music-play');
   const backBtn = document.getElementById('music-back');
   const forwardBtn = document.getElementById('music-forward');
@@ -136,92 +137,10 @@
   const remainingEl = document.getElementById('music-remaining');
   const barFill = document.getElementById('music-bar-fill');
 
+  const START_OFFSET_SEC = 60;
   const DURATION_SEC = 30;
-  const YT_VIDEO_ID = 'MlAzw3vA-1E';
-  let currentSec = 0;
   let isPlaying = false;
-  let timerId = null;
-  let ytPlayer = null;
-  let ytReady = false;
-  let ytFailed = false;
-  let audioCtx = null;
-  let noteTimerId = null;
-  let noteIndex = 0;
-
-  // YouTube IFrame Player API yükle (Piyanist - MlAzw3vA-1E)
-  if (!document.getElementById('yt-iframe-api')) {
-    const tag = document.createElement('script');
-    tag.id = 'yt-iframe-api';
-    tag.src = 'https://www.youtube.com/iframe_api';
-    document.head.appendChild(tag);
-  }
-
-  window.onYouTubeIframeAPIReady = () => {
-    const host = document.getElementById('yt-player-host');
-    if (!host || !window.YT || !window.YT.Player) return;
-    ytPlayer = new window.YT.Player('yt-player-host', {
-      height: '1',
-      width: '1',
-      videoId: YT_VIDEO_ID,
-      playerVars: {
-        autoplay: 0,
-        controls: 0,
-        disablekb: 1,
-        fs: 0,
-        modestbranding: 1,
-        playsinline: 1,
-        rel: 0,
-      },
-      events: {
-        onReady: () => {
-          ytReady = true;
-        },
-        onError: () => {
-          ytFailed = true;
-        },
-      },
-    });
-  };
-
-  // Nostaljik sıcak piyano akor ve melodi dizisi (Am - Dm - G7 - C - F - E7)
-  const pianoNotes = [
-    220.0, 261.63, 329.63, 440.0, 392.0, 329.63,
-    293.66, 349.23, 440.0, 523.25, 440.0, 349.23,
-    196.0, 246.94, 293.66, 392.0, 349.23, 293.66,
-    261.63, 329.63, 392.0, 523.25, 493.88, 392.0,
-  ];
-
-  function playPianoNote(freq) {
-    if (!audioCtx) return;
-    const now = audioCtx.currentTime;
-    const osc = audioCtx.createOscillator();
-    const oscHarmonic = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    const filter = audioCtx.createBiquadFilter();
-
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(freq, now);
-
-    oscHarmonic.type = 'sine';
-    oscHarmonic.frequency.setValueAtTime(freq * 2, now);
-
-    filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(1600, now);
-
-    gain.gain.setValueAtTime(0.001, now);
-    gain.gain.exponentialRampToValueAtTime(0.08, now + 0.03);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
-
-    osc.connect(filter);
-    oscHarmonic.connect(filter);
-    filter.connect(gain);
-    gain.connect(audioCtx.destination);
-
-    osc.start(now);
-    oscHarmonic.start(now);
-    osc.stop(now + 0.9);
-    oscHarmonic.stop(now + 0.9);
-  }
+  let hasAudioError = false;
 
   function formatSec(sec) {
     const s = Math.max(0, Math.floor(sec));
@@ -231,6 +150,8 @@
   }
 
   function renderMusicUI() {
+    const rawTime = audioEl ? audioEl.currentTime || 0 : 0;
+    const currentSec = Math.max(0, Math.min(DURATION_SEC, rawTime - START_OFFSET_SEC));
     if (elapsedEl) elapsedEl.textContent = formatSec(currentSec);
     if (remainingEl) remainingEl.textContent = `-${formatSec(DURATION_SEC - currentSec)}`;
     if (barFill) barFill.style.width = `${(currentSec / DURATION_SEC) * 100}%`;
@@ -240,67 +161,80 @@
     if (iconPause) iconPause.classList.toggle('d-none', !isPlaying);
     if (playLabel) playLabel.textContent = isPlaying ? 'Duraklat' : 'Çal';
     if (playBtn) playBtn.setAttribute('aria-pressed', String(isPlaying));
-    if (musicStatus) musicStatus.textContent = isPlaying ? 'Çalıyor' : currentSec > 0 ? 'Duraklatıldı' : 'Hazır';
+
+    if (musicStatus) {
+      if (hasAudioError) {
+        musicStatus.textContent = 'Ses yüklenemedi';
+      } else {
+        musicStatus.textContent = isPlaying ? 'Çalıyor' : currentSec > 0 ? 'Duraklatıldı' : 'Hazır';
+      }
+    }
   }
 
   function stopPlayback(reset = false) {
     isPlaying = false;
-    clearInterval(timerId);
-    clearInterval(noteTimerId);
-    timerId = null;
-    noteTimerId = null;
-    if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
-      ytPlayer.pauseVideo();
-      if (reset && typeof ytPlayer.seekTo === 'function') {
-        ytPlayer.seekTo(0, true);
+    if (audioEl) {
+      audioEl.pause();
+      if (reset) {
+        audioEl.currentTime = START_OFFSET_SEC;
       }
     }
-    if (reset) currentSec = 0;
     renderMusicUI();
   }
 
   function startPlayback() {
-    if (currentSec >= DURATION_SEC) {
-      currentSec = 0;
+    if (!audioEl || hasAudioError) {
+      renderMusicUI();
+      return;
     }
 
-    isPlaying = true;
-    renderMusicUI();
+    if (audioEl.currentTime < START_OFFSET_SEC || audioEl.currentTime >= START_OFFSET_SEC + DURATION_SEC) {
+      audioEl.currentTime = START_OFFSET_SEC;
+    }
 
-    if (ytReady && !ytFailed && ytPlayer && typeof ytPlayer.playVideo === 'function') {
-      if (typeof ytPlayer.seekTo === 'function') {
-        ytPlayer.seekTo(currentSec, true);
-      }
-      ytPlayer.playVideo();
+    const playPromise = audioEl.play();
+    if (playPromise && typeof playPromise.then === 'function') {
+      playPromise
+        .then(() => {
+          isPlaying = true;
+          renderMusicUI();
+        })
+        .catch(() => {
+          hasAudioError = true;
+          isPlaying = false;
+          renderMusicUI();
+        });
     } else {
-      // Çevrimdışı / embed engeli durumunda yedek piyano sentezi
-      if (!audioCtx) {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (AudioContextClass) {
-          audioCtx = new AudioContextClass();
-        }
-      }
-      if (audioCtx && audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
-      playPianoNote(pianoNotes[noteIndex % pianoNotes.length]);
-      noteIndex += 1;
-
-      noteTimerId = setInterval(() => {
-        if (!isPlaying) return;
-        playPianoNote(pianoNotes[noteIndex % pianoNotes.length]);
-        noteIndex += 1;
-      }, 520);
+      isPlaying = true;
+      renderMusicUI();
     }
+  }
 
-    timerId = setInterval(() => {
-      currentSec += 1;
-      if (currentSec >= DURATION_SEC) {
+  if (audioEl) {
+    audioEl.addEventListener('loadedmetadata', () => {
+      if (audioEl.duration >= START_OFFSET_SEC && audioEl.currentTime < START_OFFSET_SEC) {
+        audioEl.currentTime = START_OFFSET_SEC;
+        renderMusicUI();
+      }
+    });
+
+    audioEl.addEventListener('timeupdate', () => {
+      if (audioEl.currentTime >= START_OFFSET_SEC + DURATION_SEC) {
         stopPlayback(true);
         return;
       }
       renderMusicUI();
-    }, 1000);
+    });
+
+    audioEl.addEventListener('ended', () => {
+      stopPlayback(true);
+    });
+
+    audioEl.addEventListener('error', () => {
+      hasAudioError = true;
+      isPlaying = false;
+      renderMusicUI();
+    });
   }
 
   if (playBtn) {
@@ -315,21 +249,22 @@
 
   if (backBtn) {
     backBtn.addEventListener('click', () => {
-      currentSec = Math.max(0, currentSec - 10);
-      if (ytReady && !ytFailed && ytPlayer && typeof ytPlayer.seekTo === 'function') {
-        ytPlayer.seekTo(currentSec, true);
-      }
+      if (!audioEl || hasAudioError) return;
+      audioEl.currentTime = Math.max(START_OFFSET_SEC, audioEl.currentTime - 10);
       renderMusicUI();
     });
   }
 
   if (forwardBtn) {
     forwardBtn.addEventListener('click', () => {
-      currentSec = Math.min(DURATION_SEC - 1, currentSec + 10);
-      if (ytReady && !ytFailed && ytPlayer && typeof ytPlayer.seekTo === 'function') {
-        ytPlayer.seekTo(currentSec, true);
+      if (!audioEl || hasAudioError) return;
+      const nextTime = audioEl.currentTime + 10;
+      if (nextTime >= START_OFFSET_SEC + DURATION_SEC) {
+        stopPlayback(true);
+      } else {
+        audioEl.currentTime = nextTime;
+        renderMusicUI();
       }
-      renderMusicUI();
     });
   }
 
