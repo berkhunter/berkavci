@@ -12,8 +12,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Caveat:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-  <!-- Bootstrap 5.3.9 (Only for Grid System) -->
+  <!-- Bootstrap 5.3.9 (Only for Grid System) & Bootstrap Icons 1.13.2 -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
 
   <!-- Custom Visual Identity -->
   <link rel="stylesheet" href="css/styles.css">
@@ -147,102 +148,144 @@
         </figure>
       </div>
 
-      <!-- Orta Tanıtım Başlığı -->
-      <div class="hero-center" data-parallax="0.12">
-        <h1 class="hero-title">
-          <span class="hero-line hero-line-1">Ben Berk.</span>
-          <span class="hero-line hero-line-2"><a href="#contact" class="hero-link">berk.hntr</a> ile dijital ürünler kuruyorum.</span>
-        </h1>
-        <p class="hero-subtitle hero-line hero-line-3">
-          Mühendislik ile tasarım arasındaki çizgide; hızlı, erişilebilir ve karakter sahibi web deneyimleri, tasarım sistemleri ve yapay zeka destekli arayüzler geliştiriyorum.
-        </p>
-        <!-- Seçili Klasör Önizleme Çubuğu -->
-        <div id="folder-inspector" class="glass-widget folder-inspector" aria-live="polite">
-          <div class="inspector-head">
-            <span id="inspector-tag" class="inspector-tag">Seçili Klasör</span>
-            <a id="inspector-link" href="#pillar-stack" class="inspector-link">Detaya git &rarr;</a>
-          </div>
-          <p id="inspector-desc" class="inspector-desc">Aurora UI — 48 bileşenli erişilebilir tasarım sistemi ve token motoru.</p>
+      <!-- Orta Tanıtım Başlığı (Tam Ekran Merkezinde) -->
+      <div class="hero-center">
+        <div class="hero-center-inner" data-parallax="0.12">
+          <h1 class="hero-title">
+            <span class="hero-line hero-line-1">Ben Berk.</span>
+            <span class="hero-line hero-line-2"><a href="#contact" class="hero-link">berk.hntr</a> ile dijital ürünler kuruyorum.</span>
+          </h1>
+          <p class="hero-subtitle hero-line hero-line-3">
+            Mühendislik ile tasarım arasındaki çizgide; hızlı, erişilebilir ve karakter sahibi web deneyimleri, tasarım sistemleri ve yapay zeka destekli arayüzler geliştiriyorum.
+          </p>
         </div>
       </div>
 
-      <!-- Sağ Sütun: Üst Üste Sıralı Mavi Masaüstü Klasörleri -->
-      <div class="folders-area" data-parallax="0.08">
-        <div class="folders-grid" role="list" aria-label="Proje klasörleri">
-          <button type="button" class="desktop-folder is-selected" data-folder="aurora" role="listitem" aria-pressed="true">
-            <span class="folder-icon" aria-hidden="true"></span>
-            <span class="folder-label">Aurora UI</span>
-          </button>
-          <button type="button" class="desktop-folder" data-folder="kinetix" role="listitem" aria-pressed="false">
-            <span class="folder-icon" aria-hidden="true"></span>
-            <span class="folder-label">Kinetix AI</span>
-          </button>
-          <button type="button" class="desktop-folder" data-folder="bursa-transit" role="listitem" aria-pressed="false">
-            <span class="folder-icon" aria-hidden="true"></span>
-            <span class="folder-label">Bursa Rota</span>
-          </button>
-          <button type="button" class="desktop-folder" data-folder="atelier" role="listitem" aria-pressed="false">
-            <span class="folder-icon" aria-hidden="true"></span>
-            <span class="folder-label">Atelier DS</span>
-          </button>
-          <button type="button" class="desktop-folder" data-folder="pulse" role="listitem" aria-pressed="false">
-            <span class="folder-icon" aria-hidden="true"></span>
-            <span class="folder-label">Pulse Lab</span>
-          </button>
+      <!-- Sağ Sütun: Üst Üste Sıralı Mavi Masaüstü Klasörleri + 5x2 App Launcher -->
+      <div class="desktop-right" data-parallax="0.08">
+        <div class="folders-area">
+          <div class="folders-grid" role="list" aria-label="Proje klasörleri">
+            <button type="button" class="desktop-folder is-selected" data-folder="aurora" role="listitem" aria-pressed="true">
+              <span class="folder-icon" aria-hidden="true"></span>
+              <span class="folder-label">Aurora UI</span>
+            </button>
+            <button type="button" class="desktop-folder" data-folder="kinetix" role="listitem" aria-pressed="false">
+              <span class="folder-icon" aria-hidden="true"></span>
+              <span class="folder-label">Kinetix AI</span>
+            </button>
+            <button type="button" class="desktop-folder" data-folder="bursa-transit" role="listitem" aria-pressed="false">
+              <span class="folder-icon" aria-hidden="true"></span>
+              <span class="folder-label">Bursa Rota</span>
+            </button>
+            <button type="button" class="desktop-folder" data-folder="atelier" role="listitem" aria-pressed="false">
+              <span class="folder-icon" aria-hidden="true"></span>
+              <span class="folder-label">Atelier DS</span>
+            </button>
+            <button type="button" class="desktop-folder" data-folder="pulse" role="listitem" aria-pressed="false">
+              <span class="folder-icon" aria-hidden="true"></span>
+              <span class="folder-label">Pulse Lab</span>
+            </button>
+          </div>
+          <!-- Seçili Klasör Önizleme Çubuğu -->
+          <div id="folder-inspector" class="glass-widget folder-inspector" aria-live="polite">
+            <div class="inspector-head">
+              <span id="inspector-tag" class="inspector-tag">Seçili Klasör</span>
+              <a id="inspector-link" href="#pillar-stack" class="inspector-link">Detaya git &rarr;</a>
+            </div>
+            <p id="inspector-desc" class="inspector-desc">Aurora UI — 48 bileşenli erişilebilir tasarım sistemi ve token motoru.</p>
+          </div>
         </div>
+
+        <!-- 5x2 App Launcher Widget -->
+        <section class="glass-widget launcher-widget" aria-label="Hızlı bağlantılar ve uygulamalar">
+          <div class="launcher-grid">
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="launcher-btn" aria-label="LinkedIn">
+              <i class="bi bi-linkedin" aria-hidden="true"></i>
+              <span class="launcher-tooltip">LinkedIn</span>
+            </a>
+            <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="launcher-btn" aria-label="X (Twitter)">
+              <i class="bi bi-twitter-x" aria-hidden="true"></i>
+              <span class="launcher-tooltip">X</span>
+            </a>
+            <a href="mailto:hello@berkhntr.dev" class="launcher-btn" aria-label="E-posta gönder">
+              <i class="bi bi-envelope-fill" aria-hidden="true"></i>
+              <span class="launcher-tooltip">E-posta</span>
+            </a>
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="launcher-btn" aria-label="GitHub">
+              <i class="bi bi-github" aria-hidden="true"></i>
+              <span class="launcher-tooltip">GitHub</span>
+            </a>
+            <a href="#pillar-stack" class="launcher-btn" aria-label="Süper Güçler">
+              <i class="bi bi-lightning-charge-fill" aria-hidden="true"></i>
+              <span class="launcher-tooltip">Süper Güçler</span>
+            </a>
+            <a href="#trophies" class="launcher-btn" aria-label="Trophies">
+              <i class="bi bi-award-fill" aria-hidden="true"></i>
+              <span class="launcher-tooltip">Trophies</span>
+            </a>
+            <a href="#archives" class="launcher-btn" aria-label="Arşivler">
+              <i class="bi bi-folder2-open" aria-hidden="true"></i>
+              <span class="launcher-tooltip">Arşivler</span>
+            </a>
+            <a href="#playground" class="launcher-btn" aria-label="Playground">
+              <i class="bi bi-grid-3x3-gap-fill" aria-hidden="true"></i>
+              <span class="launcher-tooltip">Playground</span>
+            </a>
+            <a href="#about" class="launcher-btn" aria-label="about-me.txt">
+              <i class="bi bi-file-earmark-text-fill" aria-hidden="true"></i>
+              <span class="launcher-tooltip">about-me.txt</span>
+            </a>
+            <a href="#contact" class="launcher-btn" aria-label="İletişim">
+              <i class="bi bi-chat-dots-fill" aria-hidden="true"></i>
+              <span class="launcher-tooltip">İletişim</span>
+            </a>
+          </div>
+        </section>
       </div>
     </div>
   </header>
 
-  <!-- Yüzen Dock / Hero Sonrası Sticky Navigasyon -->
+  <!-- Sticky Hero Sonrası Navigasyon Geçişi İçin Sentinel -->
+  <div id="hero-sentinel" class="hero-sentinel" aria-hidden="true"></div>
+
+  <!-- Yüzen Dock -->
   <nav id="floating-dock" class="floating-dock-wrap" aria-label="Ana gezinme">
     <div class="floating-dock">
       <a href="#hero-desktop" class="dock-item" data-section="hero-desktop" aria-label="Ana Sayfa">
-        <span class="dock-tooltip">Ana Sayfa</span>
         <span class="dock-squircle dock-home">B</span>
-        <span class="dock-nav-text">Masaüstü</span>
+        <span class="dock-tooltip">Ana Sayfa</span>
+      </a>
+      <span class="dock-divider" aria-hidden="true"></span>
+      <a href="#pillar-stack" class="dock-item" data-section="pillar-stack" aria-label="Süper Güçler">
+        <span class="dock-squircle dock-work">
+          <i class="bi bi-folder-fill" aria-hidden="true"></i>
+        </span>
+        <span class="dock-tooltip">Süper Güçler</span>
       </a>
       <a href="#trophies" class="dock-item" data-section="trophies" aria-label="Trophies">
-        <span class="dock-tooltip">Trophies</span>
         <span class="dock-squircle dock-trophies">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l2.2 5.6L20 10l-5.8 2.2L12 18l-2.2-5.8L4 10l5.8-1.4L12 3z" /></svg>
+          <i class="bi bi-stars" aria-hidden="true"></i>
         </span>
-        <span class="dock-nav-text">Trophies</span>
-      </a>
-      <a href="#press" class="dock-item" data-section="press" aria-label="Basında">
-        <span class="dock-tooltip">Basında</span>
-        <span class="dock-squircle dock-press">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M7 8h10M7 12h6M7 16h8" /></svg>
-        </span>
-        <span class="dock-nav-text">Basın</span>
-      </a>
-      <a href="#pillar-stack" class="dock-item" data-section="pillar-stack" aria-label="Süper Güçler">
-        <span class="dock-tooltip">Süper Güçler</span>
-        <span class="dock-squircle dock-work">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z" /></svg>
-        </span>
-        <span class="dock-nav-text">Süper Güçler</span>
-      </a>
-      <a href="#archives" class="dock-item" data-section="archives" aria-label="Arşivler">
-        <span class="dock-tooltip">Arşivler</span>
-        <span class="dock-squircle dock-archives">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" /></svg>
-        </span>
-        <span class="dock-nav-text">Arşivler</span>
+        <span class="dock-tooltip">Trophies</span>
       </a>
       <a href="#about" class="dock-item" data-section="about" aria-label="about-me.txt">
-        <span class="dock-tooltip">about-me.txt</span>
         <span class="dock-squircle dock-about">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-8.5C.5 9.2 2.4 5 6.3 5c2.2 0 3.7 1.2 4.7 2.6C12 6.2 13.5 5 15.7 5c3.9 0 5.8 4.2 3.8 7.5C19 16.5 12 21 12 21z" /></svg>
+          <i class="bi bi-heart-fill" aria-hidden="true"></i>
         </span>
-        <span class="dock-nav-text">Hakkımda</span>
+        <span class="dock-tooltip">Hakkımda</span>
+      </a>
+      <a href="#archives" class="dock-item" data-section="archives" aria-label="Arşivler">
+        <span class="dock-squircle dock-calendar">
+          <span id="dock-cal-day" class="cal-day">PAZ</span>
+          <span id="dock-cal-date" class="cal-date">27</span>
+        </span>
+        <span class="dock-tooltip">Arşivler</span>
       </a>
       <a href="#contact" class="dock-item" data-section="contact" aria-label="İletişim">
-        <span class="dock-tooltip">İletişim</span>
         <span class="dock-squircle dock-contact">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
+          <i class="bi bi-person-lines-fill" aria-hidden="true"></i>
         </span>
-        <span class="dock-nav-text">İletişim</span>
+        <span class="dock-tooltip">İletişim</span>
       </a>
     </div>
   </nav>
@@ -260,6 +303,7 @@
         <div class="row g-3">
           <div class="col-12 col-sm-6 col-lg-4 col-xl-2-4">
             <article class="trophy-card reveal">
+              <div class="trophy-icon-wrap" aria-hidden="true"><i class="bi bi-award"></i></div>
               <span class="trophy-year">2026</span>
               <h3 class="trophy-title">Web Tasarım Seçkisi</h3>
               <p class="trophy-meta">1.800+ aktif geliştirici tarafından incelenen açık kaynak tasarım sistemi.</p>
@@ -267,6 +311,7 @@
           </div>
           <div class="col-12 col-sm-6 col-lg-4 col-xl-2-4">
             <article class="trophy-card reveal">
+              <div class="trophy-icon-wrap" aria-hidden="true"><i class="bi bi-people"></i></div>
               <span class="trophy-year">2025</span>
               <h3 class="trophy-title">Tasarım Topluluğu</h3>
               <p class="trophy-meta">Bursa &amp; İstanbul bağımsız tasarımcılar buluşması eş kurucusu.</p>
@@ -274,6 +319,7 @@
           </div>
           <div class="col-12 col-sm-6 col-lg-4 col-xl-2-4">
             <article class="trophy-card reveal">
+              <div class="trophy-icon-wrap" aria-hidden="true"><i class="bi bi-journal-code"></i></div>
               <span class="trophy-year">2024</span>
               <h3 class="trophy-title">Teknik Yazarlık</h3>
               <p class="trophy-meta">CSS mimarisi ve mikro etkileşimler üzerine 95K+ okunan seri.</p>
@@ -281,6 +327,7 @@
           </div>
           <div class="col-12 col-sm-6 col-lg-6 col-xl-2-4">
             <article class="trophy-card reveal">
+              <div class="trophy-icon-wrap" aria-hidden="true"><i class="bi bi-book"></i></div>
               <span class="trophy-year">2024</span>
               <h3 class="trophy-title">Kitap İnceleme</h3>
               <p class="trophy-meta">Modern Front-End Mühendisliği kitabı teknik editörlüğü.</p>
@@ -288,6 +335,7 @@
           </div>
           <div class="col-12 col-sm-12 col-lg-6 col-xl-2-4">
             <article class="trophy-card reveal">
+              <div class="trophy-icon-wrap" aria-hidden="true"><i class="bi bi-lightning-charge"></i></div>
               <span class="trophy-year">2023</span>
               <h3 class="trophy-title">Hackathon Jürisi</h3>
               <p class="trophy-meta">Üniversite ve girişim odaklı 4 ürün maratonunda tasarım jürisi.</p>
@@ -509,7 +557,35 @@
       </div>
     </section>
 
-    <!-- 5. about-me.txt (macOS Metin Editörü Penceresi: Dün / Bugün / Gelecek) -->
+    <!-- 5. Playground Bölümü -->
+    <section id="playground" class="section-white border-top-hairline playground-section">
+      <div class="container-portfolio">
+        <div class="playground-stage reveal">
+          <a href="#contact" class="playground-trigger" aria-describedby="playground-sub">
+            <span class="playground-word">The</span>
+            <span class="playground-folder-badge" aria-hidden="true"></span>
+            <span class="playground-word">Playground</span>
+          </a>
+          <p id="playground-sub" class="playground-sub">
+            Kişisel galerim. Boş zamanlarımda denediğim arayüzler, afişler ve sevdiğim görsel detaylar.
+          </p>
+
+          <div class="playground-gallery" aria-hidden="true">
+            <figure class="pg-shot pg-shot-1">
+              <img src="assets/playground-1.jpg" alt="Soyut 3D geometrik çalışma" width="140" height="140">
+            </figure>
+            <figure class="pg-shot pg-shot-2">
+              <img src="assets/playground-2.jpg" alt="Tipografik afiş denemesi" width="140" height="140">
+            </figure>
+            <figure class="pg-shot pg-shot-3">
+              <img src="assets/playground-3.jpg" alt="Minimal çalışma masası detayı" width="140" height="140">
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. about-me.txt (macOS Metin Editörü Penceresi: Dün / Bugün / Gelecek) -->
     <section id="about" class="section-white">
       <div class="container-portfolio">
         <div class="textedit-window reveal">
@@ -523,7 +599,8 @@
             <span class="textedit-spacer" aria-hidden="true"></span>
           </div>
 
-          <div class="textedit-body">
+          <div id="about-text-body" class="textedit-body">
+            <img id="about-hover-img" class="about-hover-img" src="assets/about-photo.gif" alt="" width="185" height="150" aria-hidden="true">
             <div class="row g-4">
               <div class="col-12 col-md-6">
                 <h3 class="txt-heading">DÜN</h3>
@@ -536,18 +613,18 @@
                 <p class="txt-copy">
                   Bursa&apos;dan dünya genelindeki ekiplerle <strong>berk.hntr</strong> çatısı altında çalışıyor; tasarım sistemleri, etkileşimli ürünler ve performans odaklı front-end mimarileri geliştiriyorum.
                 </p>
-              </div>
-            </div>
 
-            <div class="txt-future-wrap">
-              <button id="future-toggle" type="button" class="txt-future-btn" aria-expanded="false" aria-controls="future-panel">
-                <span>GELECEK</span>
-                <span id="future-plus" class="txt-plus">+</span>
-              </button>
-              <div id="future-panel" class="txt-future-panel" hidden>
-                <p class="txt-copy mb-0">
-                  İnsanların kullandıkça gülümsediği, yapay zeka ile zanaatkar ön yüz mühendisliğini buluşturan bağımsız dijital ürünler üretmeye devam etmek.
-                </p>
+                <div class="txt-future-wrap">
+                  <button id="future-toggle" type="button" class="txt-future-btn" aria-expanded="false" aria-controls="future-panel">
+                    <span>GELECEK</span>
+                    <span id="future-plus" class="txt-plus">+</span>
+                  </button>
+                  <div id="future-panel" class="txt-future-panel" hidden>
+                    <p class="txt-copy mb-0">
+                      İnsanların kullandıkça gülümsediği, yapay zeka ile zanaatkar ön yüz mühendisliğini buluşturan bağımsız dijital ürünler üretmeye devam etmek.
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>

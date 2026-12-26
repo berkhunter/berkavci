@@ -336,67 +336,74 @@
   renderMusicUI();
 
   /* ------------------------------------------------------------------------
-     5. Dock Fisheye Hover & Hero Sonrası Sticky Navigasyon Dönüşümü
+     5. Yüzen Dock (1.4x Hover + Komşu Çok Az Büyüme, is-nav-mode Yok) & Rozet
      ------------------------------------------------------------------------ */
-  const heroEl = document.getElementById('hero-desktop');
-  const dockWrap = document.getElementById('floating-dock');
+  const heroSentinel = document.getElementById('hero-sentinel');
   const awardRibbon = document.getElementById('award-ribbon');
   const dockItems = Array.from(document.querySelectorAll('.dock-item'));
+  const dockCalDay = document.getElementById('dock-cal-day');
+  const dockCalDate = document.getElementById('dock-cal-date');
 
-  // Hero görünürlük takibi: Hero geçilince Dock -> Navigasyon barı olur
-  if (heroEl && dockWrap) {
-    const heroObserver = new IntersectionObserver(
+  // Güncel gün ve tarih (Takvim ikonu)
+  if (dockCalDay && dockCalDate) {
+    const today = new Date();
+    const dayStr = new Intl.DateTimeFormat('tr-TR', { weekday: 'short' }).format(today).replace('.', '').toUpperCase();
+    dockCalDay.textContent = dayStr;
+    dockCalDate.textContent = String(today.getDate());
+  }
+
+  // Sol kenar rozet görünürlüğü (Hero geçilince)
+  if (heroSentinel && awardRibbon) {
+    const sentinelObserver = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];
-        const passedHero = !entry.isIntersecting;
-        dockWrap.classList.toggle('is-nav-mode', passedHero);
-        if (awardRibbon) {
-          awardRibbon.classList.toggle('is-visible', passedHero);
-        }
+        const passedHero = !entry.isIntersecting && entry.boundingClientRect.top < 80;
+        awardRibbon.classList.toggle('is-visible', passedHero);
       },
-      { threshold: 0.12 }
+      { threshold: 0 }
     );
-    heroObserver.observe(heroEl);
+    sentinelObserver.observe(heroSentinel);
   }
 
-  // Aktif bölüm vurgusu
-  const trackedSections = document.querySelectorAll('main section[id], main footer[id]');
-  if (trackedSections.length && dockItems.length) {
-    const sectionObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const id = entry.target.id;
-            dockItems.forEach((item) => {
-              item.classList.toggle('is-active', item.dataset.section === id);
-            });
-          }
-        });
-      },
-      { rootMargin: '-35% 0px -50% 0px' }
-    );
-    trackedSections.forEach((sec) => sectionObserver.observe(sec));
+  // Dock komşu ölçekleme (üzerine gelinen 1.4x = 56px, hemen komşusu 1.15x = 46px, diğerleri 40px)
+  function resetDockSizes() {
+    dockItems.forEach((item) => {
+      const sq = item.querySelector('.dock-squircle');
+      if (sq) {
+        sq.style.width = '';
+        sq.style.height = '';
+        sq.style.fontSize = '';
+      }
+    });
   }
 
-  // Masaüstünde Dock modundayken macOS fisheye büyümesi
   if (!prefersReducedMotion) {
     dockItems.forEach((item, idx) => {
-      item.addEventListener('mouseenter', () => {
-        if (window.innerWidth < 768 || (dockWrap && dockWrap.classList.contains('is-nav-mode'))) return;
+      const applyScale = () => {
         dockItems.forEach((other, j) => {
           const dist = Math.abs(idx - j);
-          const scale = dist === 0 ? 1.32 : dist === 1 ? 1.14 : 1;
           const sq = other.querySelector('.dock-squircle');
-          if (sq) sq.style.transform = `scale(${scale}) translateY(${dist === 0 ? -5 : dist === 1 ? -2 : 0}px)`;
+          if (!sq) return;
+          if (dist === 0) {
+            sq.style.width = '56px';
+            sq.style.height = '56px';
+            sq.style.fontSize = '22px';
+          } else if (dist === 1) {
+            sq.style.width = '46px';
+            sq.style.height = '46px';
+            sq.style.fontSize = '19px';
+          } else {
+            sq.style.width = '40px';
+            sq.style.height = '40px';
+            sq.style.fontSize = '17px';
+          }
         });
-      });
+      };
 
-      item.addEventListener('mouseleave', () => {
-        dockItems.forEach((other) => {
-          const sq = other.querySelector('.dock-squircle');
-          if (sq) sq.style.transform = '';
-        });
-      });
+      item.addEventListener('mouseenter', applyScale);
+      item.addEventListener('focus', applyScale);
+      item.addEventListener('mouseleave', resetDockSizes);
+      item.addEventListener('blur', resetDockSizes);
     });
   }
 
@@ -448,7 +455,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     8. about-me.txt "GELECEK +" Akordiyonu
+     8. about-me.txt "GELECEK +" Akordiyonu & İmleç Takip Eden Hover Görseli
      ------------------------------------------------------------------------ */
   const futureToggle = document.getElementById('future-toggle');
   const futurePanel = document.getElementById('future-panel');
@@ -462,6 +469,37 @@
       if (futurePlus) {
         futurePlus.textContent = isExpanded ? '+' : '−';
       }
+    });
+  }
+
+  const aboutBody = document.getElementById('about-text-body');
+  const aboutHoverImg = document.getElementById('about-hover-img');
+  const isTouchDevice = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+
+  if (aboutBody && aboutHoverImg && !isTouchDevice) {
+    let rafId = null;
+    let lastX = 0;
+    let lastY = 0;
+
+    aboutBody.addEventListener('mousemove', (e) => {
+      const rect = aboutBody.getBoundingClientRect();
+      lastX = Math.round(e.clientX - rect.left - 92);
+      lastY = Math.round(e.clientY - rect.top - 75);
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(() => {
+          aboutHoverImg.style.transform = `translate3d(${lastX}px, ${lastY}px, 0)`;
+          aboutHoverImg.classList.add('is-visible');
+          rafId = null;
+        });
+      }
+    });
+
+    aboutBody.addEventListener('mouseleave', () => {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      aboutHoverImg.classList.remove('is-visible');
     });
   }
 })();
