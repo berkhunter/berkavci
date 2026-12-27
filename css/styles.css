@@ -1589,16 +1589,18 @@ body.is-ready .hero-line-3 {
 }
 
 /* ==========================================================================
-   7.5 Playground Bölümü
+   7.5 Playground Bölümü (3 Katmanlı Klasör & Yelpaze Kartlar)
    ========================================================================== */
 .playground-section {
-  padding: 96px 0;
+  padding: 128px 0 112px;
+  overflow: visible;
 }
 
 .playground-stage {
   position: relative;
   text-align: center;
   padding: 24px 0;
+  overflow: visible;
 }
 
 .playground-trigger {
@@ -1608,98 +1610,213 @@ body.is-ready .hero-line-3 {
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 14px;
-  font-size: clamp(34px, 5vw, 56px);
+  gap: 18px;
+  font-size: clamp(32px, 4.8vw, 68px);
   font-weight: 800;
-  letter-spacing: -0.03em;
-  color: var(--text-primary);
-  transition: transform 0.2s var(--ease-micro), color 0.2s var(--ease-micro);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: #000000;
 }
 
 .playground-trigger:hover,
 .playground-trigger:focus-visible {
-  color: var(--accent-finder);
-  transform: scale(1.02);
+  color: #000000;
   outline: none;
 }
 
-.playground-folder-badge {
-  position: relative;
-  display: inline-block;
-  width: 52px;
-  height: 40px;
-  border-radius: 8px;
-  background: linear-gradient(180deg, #6dc0ff 0%, #3787f7 100%);
-  box-shadow: 0 6px 16px rgba(46, 124, 246, 0.26);
+.playground-trigger:focus-visible .playground-folder {
+  outline: 2px solid var(--accent-finder);
+  outline-offset: 6px;
+  border-radius: 22px;
 }
 
-.playground-folder-badge::before {
+.playground-folder {
+  position: relative;
+  display: inline-block;
+  width: 225px;
+  height: 145px;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+@media (max-width: 767.98px) {
+  .playground-trigger {
+    gap: 12px;
+  }
+  .playground-folder {
+    width: 170px;
+    height: 112px;
+  }
+}
+
+/* Katman 1: Arka kapak */
+.pg-folder-back {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 18px 20px 22px 22px;
+  background: #bfc4cc;
+}
+
+.pg-folder-back::before {
   content: "";
   position: absolute;
-  top: -5px;
+  top: -12px;
   left: 0;
-  width: 22px;
-  height: 7px;
-  border-radius: 4px 4px 0 0;
-  background: #77c7ff;
+  width: 82px;
+  height: 18px;
+  border-radius: 12px 12px 0 0;
+  background: #bfc4cc;
+}
+
+/* Katman 2: Üç kart */
+.pg-cards {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.pg-card {
+  position: absolute;
+  left: 50%;
+  top: 22px;
+  width: 94px;
+  height: 110px;
+  border-radius: 12px;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14);
+  overflow: hidden;
+  opacity: 0;
+  transform: translate(-50%, 34px) scale(0.9);
+  transition: transform 0.36s var(--ease-hero), opacity 0.26s ease;
+  will-change: transform, opacity;
+}
+
+.pg-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pg-card-mid {
+  background: #ffde59;
+  color: #1f1f1f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0;
+  z-index: 2;
+}
+
+.pg-card-left {
+  z-index: 1;
+}
+
+.pg-card-right {
+  background: #ef4436;
+  z-index: 1;
+}
+
+.pg-card-right img {
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+}
+
+/* Hover & Klavye Odağında Yelpaze Açılımı */
+.playground-trigger:hover .pg-card,
+.playground-trigger:focus-visible .pg-card {
+  opacity: 1;
+}
+
+.playground-trigger:hover .pg-card-left,
+.playground-trigger:focus-visible .pg-card-left {
+  transform: translate(calc(-50% - 46px), -60px) rotate(-12deg) scale(1);
+  transition-delay: 0s;
+}
+
+.playground-trigger:hover .pg-card-mid,
+.playground-trigger:focus-visible .pg-card-mid {
+  transform: translate(-50%, -72px) rotate(0deg) scale(1);
+  transition-delay: 0.05s;
+}
+
+.playground-trigger:hover .pg-card-right,
+.playground-trigger:focus-visible .pg-card-right {
+  transform: translate(calc(-50% + 46px), -60px) rotate(12deg) scale(1);
+  transition-delay: 0.1s;
+}
+
+/* Dokunmatik ekranlarda yarı açık */
+@media (hover: none), (pointer: coarse) {
+  .pg-card {
+    opacity: 1;
+    width: 74px;
+    height: 86px;
+  }
+  .pg-card-left {
+    transform: translate(calc(-50% - 34px), -36px) rotate(-12deg) scale(1);
+  }
+  .pg-card-mid {
+    transform: translate(-50%, -44px) rotate(0deg) scale(1);
+  }
+  .pg-card-right {
+    transform: translate(calc(-50% + 34px), -36px) rotate(12deg) scale(1);
+  }
+}
+
+/* Katman 3: Ön kapak + Sarı "View" hapı */
+.pg-folder-front {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 108px;
+  z-index: 3;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #f3f5f8 0%, #dfe3ea 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 10px 26px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+@media (max-width: 767.98px) {
+  .pg-folder-front {
+    height: 84px;
+  }
+}
+
+.pg-view-pill {
+  margin-top: -16px;
+  padding: 10px 26px;
+  border-radius: 999px;
+  background: #f8cf3c;
+  color: #111111;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  transition: transform 0.2s var(--ease-micro);
+}
+
+.playground-trigger:hover .pg-view-pill,
+.playground-trigger:focus-visible .pg-view-pill {
+  transform: scale(1.05);
 }
 
 .playground-sub {
-  margin: 14px auto 0;
+  margin: 22px auto 0;
   max-width: 480px;
   font-size: 15px;
   color: var(--text-muted);
-}
-
-.playground-gallery {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 24px;
-}
-
-.pg-shot {
-  margin: 0;
-  width: 96px;
-  border-radius: 12px;
-  overflow: hidden;
-  border: 2px solid #ffffff;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
-}
-
-.pg-shot img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-}
-
-@media (min-width: 768px) {
-  .playground-gallery {
-    margin-top: 0;
-    pointer-events: none;
-  }
-  .pg-shot {
-    position: absolute;
-    width: 124px;
-    opacity: 0;
-    transform: translateY(12px) scale(0.92);
-    transition: opacity 0.28s var(--ease-hero), transform 0.28s var(--ease-hero);
-  }
-  .pg-shot-1 { left: 10%; top: -10px; transform: translateY(12px) scale(0.92) rotate(-6deg); }
-  .pg-shot-2 { right: 12%; top: -18px; transform: translateY(12px) scale(0.92) rotate(5deg); }
-  .pg-shot-3 { right: 20%; bottom: -24px; transform: translateY(12px) scale(0.92) rotate(-3deg); }
-
-  .playground-stage:hover .pg-shot,
-  .playground-stage:focus-within .pg-shot {
-    opacity: 1;
-  }
-  .playground-stage:hover .pg-shot-1,
-  .playground-stage:focus-within .pg-shot-1 { transform: translateY(0) scale(1) rotate(-6deg); }
-  .playground-stage:hover .pg-shot-2,
-  .playground-stage:focus-within .pg-shot-2 { transform: translateY(0) scale(1) rotate(5deg); }
-  .playground-stage:hover .pg-shot-3,
-  .playground-stage:focus-within .pg-shot-3 { transform: translateY(0) scale(1) rotate(-3deg); }
 }
 
 /* ==========================================================================
