@@ -67,6 +67,40 @@
   setInterval(updateClock, 1000);
 
   /* ------------------------------------------------------------------------
+     2.5 Giriş Ekranı Takvim Widget'ı (Türkçe, Pazartesi Başlangıçlı)
+     ------------------------------------------------------------------------ */
+  const calMonthEl = document.getElementById('widget-cal-month');
+  const calGridEl = document.getElementById('widget-cal-grid');
+
+  if (calMonthEl && calGridEl) {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = now.getMonth();
+    const todayDate = now.getDate();
+
+    const monthName = new Intl.DateTimeFormat('tr-TR', { month: 'long' }).format(now).toLocaleUpperCase('tr-TR');
+    calMonthEl.textContent = monthName;
+
+    const firstDayJs = new Date(year, month, 1).getDay(); // 0=Paz, 1=Pzt...
+    const leadingEmpty = (firstDayJs + 6) % 7; // Pazartesi=0 ... Pazar=6
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < leadingEmpty; i += 1) {
+      const empty = document.createElement('span');
+      empty.className = 'cal-day-cell';
+      frag.appendChild(empty);
+    }
+    for (let d = 1; d <= daysInMonth; d += 1) {
+      const cell = document.createElement('span');
+      cell.className = d === todayDate ? 'cal-day-cell is-today' : 'cal-day-cell';
+      cell.textContent = String(d);
+      frag.appendChild(cell);
+    }
+    calGridEl.appendChild(frag);
+  }
+
+  /* ------------------------------------------------------------------------
      3. Masaüstü Klasör Seçimi & Önizleme
      ------------------------------------------------------------------------ */
   const folderDetails = {

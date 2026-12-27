@@ -79,6 +79,15 @@
             </div>
           </section>
 
+          <!-- Takvim Widget -->
+          <section class="glass-widget calendar-widget" aria-label="Aylık takvim">
+            <span id="widget-cal-month" class="cal-month-title">ARALIK</span>
+            <div class="cal-weekdays" aria-hidden="true">
+              <span>Pt</span><span>Sa</span><span>Ça</span><span>Pe</span><span>Cu</span><span>Ct</span><span>Pz</span>
+            </div>
+            <div id="widget-cal-grid" class="cal-days-grid"></div>
+          </section>
+
           <!-- Minik Plak Çalar: Ferdi Özbeğen - Piyanist -->
           <section class="glass-widget music-widget" aria-label="Plak çalar">
             <audio id="music-audio" src="assets/piyanist.mp3" preload="metadata"></audio>
@@ -292,51 +301,55 @@
 
   <!-- Ana İçerik (Hero üzerine kayar) -->
   <main class="site-main">
-    <!-- 1. Trophies (Küçük Kartlardan Oluşan Izgara) -->
+    <!-- 1. Trophies (5 Eşit Sütunlu Kartlar) -->
     <section id="trophies" class="section-white">
       <div class="container-portfolio">
         <div class="section-head reveal">
-          <span class="section-eyebrow">ÖNE ÇIKANLAR</span>
           <h2 class="section-title">Trophies</h2>
         </div>
 
-        <div class="row g-3">
-          <div class="col-12 col-sm-6 col-lg-4 col-xl-2-4">
+        <div class="row g-3 g-md-4">
+          <div class="col-6 col-md-4 col-lg-2-4">
             <article class="trophy-card reveal">
-              <div class="trophy-icon-wrap" aria-hidden="true"><i class="bi bi-award"></i></div>
-              <span class="trophy-year">2026</span>
+              <div class="trophy-media-box">
+                <span class="trophy-icon-tile trophy-blue" aria-hidden="true"><i class="bi bi-mortarboard"></i></span>
+              </div>
               <h3 class="trophy-title">Web Tasarım Seçkisi</h3>
               <p class="trophy-meta">1.800+ aktif geliştirici tarafından incelenen açık kaynak tasarım sistemi.</p>
             </article>
           </div>
-          <div class="col-12 col-sm-6 col-lg-4 col-xl-2-4">
+          <div class="col-6 col-md-4 col-lg-2-4">
             <article class="trophy-card reveal">
-              <div class="trophy-icon-wrap" aria-hidden="true"><i class="bi bi-people"></i></div>
-              <span class="trophy-year">2025</span>
+              <div class="trophy-media-box">
+                <span class="trophy-icon-tile trophy-green" aria-hidden="true"><i class="bi bi-people"></i></span>
+              </div>
               <h3 class="trophy-title">Tasarım Topluluğu</h3>
               <p class="trophy-meta">Bursa &amp; İstanbul bağımsız tasarımcılar buluşması eş kurucusu.</p>
             </article>
           </div>
-          <div class="col-12 col-sm-6 col-lg-4 col-xl-2-4">
+          <div class="col-6 col-md-4 col-lg-2-4">
             <article class="trophy-card reveal">
-              <div class="trophy-icon-wrap" aria-hidden="true"><i class="bi bi-journal-code"></i></div>
-              <span class="trophy-year">2024</span>
+              <div class="trophy-media-box">
+                <span class="trophy-icon-tile trophy-purple" aria-hidden="true"><i class="bi bi-journal-code"></i></span>
+              </div>
               <h3 class="trophy-title">Teknik Yazarlık</h3>
               <p class="trophy-meta">CSS mimarisi ve mikro etkileşimler üzerine 95K+ okunan seri.</p>
             </article>
           </div>
-          <div class="col-12 col-sm-6 col-lg-6 col-xl-2-4">
+          <div class="col-6 col-md-4 col-lg-2-4">
             <article class="trophy-card reveal">
-              <div class="trophy-icon-wrap" aria-hidden="true"><i class="bi bi-book"></i></div>
-              <span class="trophy-year">2024</span>
+              <div class="trophy-media-box">
+                <span class="trophy-icon-tile trophy-red" aria-hidden="true"><i class="bi bi-journal-check"></i></span>
+              </div>
               <h3 class="trophy-title">Kitap İnceleme</h3>
               <p class="trophy-meta">Modern Front-End Mühendisliği kitabı teknik editörlüğü.</p>
             </article>
           </div>
-          <div class="col-12 col-sm-12 col-lg-6 col-xl-2-4">
+          <div class="col-6 col-md-4 col-lg-2-4">
             <article class="trophy-card reveal">
-              <div class="trophy-icon-wrap" aria-hidden="true"><i class="bi bi-lightning-charge"></i></div>
-              <span class="trophy-year">2023</span>
+              <div class="trophy-media-box">
+                <span class="trophy-icon-tile trophy-yellow" aria-hidden="true"><i class="bi bi-trophy"></i></span>
+              </div>
               <h3 class="trophy-title">Hackathon Jürisi</h3>
               <p class="trophy-meta">Üniversite ve girişim odaklı 4 ürün maratonunda tasarım jürisi.</p>
             </article>
