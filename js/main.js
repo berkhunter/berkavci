@@ -107,27 +107,27 @@
     aurora: {
       tag: 'Tasarım Sistemi • 2026',
       desc: 'Aurora UI — 48 bileşenli erişilebilir tasarım sistemi ve token motoru.',
-      href: '#pillar-stack',
+      href: 'case.html?p=aurora-ui',
     },
     kinetix: {
       tag: 'Ürün & AI • 2025',
       desc: 'Kinetix AI — Akıllı çalışma alanı ve gerçek zamanlı akış arayüzü.',
-      href: '#pillar-stack',
+      href: 'case.html?p=kinetix-ai',
     },
     'bursa-transit': {
       tag: 'Harita & PWA • 2024',
       desc: 'Bursa Rota — Şehir içi ulaşım ve kültürel duraklar için hafif web uygulaması.',
-      href: '#archives',
+      href: 'case.html?p=bursa-rota',
     },
     atelier: {
       tag: 'Editoryal Web • 2023',
       desc: 'Atelier DS — Mimarlık stüdyosu için grid odaklı vaka sunumları.',
-      href: '#archives',
+      href: 'case.html?p=atelier-ds',
     },
     pulse: {
       tag: 'Veri & Telemetri • 2022',
       desc: 'Pulse Lab — Yüksek frekanslı metrik ve finansal izleme paneli.',
-      href: '#archives',
+      href: 'case.html?p=pulse-lab',
     },
   };
 
@@ -136,21 +136,42 @@
   const inspectorDesc = document.getElementById('inspector-desc');
   const inspectorLink = document.getElementById('inspector-link');
 
-  folders.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      folders.forEach((f) => {
-        f.classList.remove('is-selected');
-        f.setAttribute('aria-pressed', 'false');
-      });
-      btn.classList.add('is-selected');
-      btn.setAttribute('aria-pressed', 'true');
+  folders.forEach((folderLink) => {
+    let startX = 0;
+    let startY = 0;
+    let wasDragged = false;
 
-      const key = btn.dataset.folder;
+    const updateInspector = () => {
+      folders.forEach((f) => f.classList.remove('is-selected'));
+      folderLink.classList.add('is-selected');
+      const key = folderLink.dataset.folder;
       const info = folderDetails[key];
       if (info && inspectorTag && inspectorDesc && inspectorLink) {
         inspectorTag.textContent = info.tag;
         inspectorDesc.textContent = info.desc;
         inspectorLink.setAttribute('href', info.href);
+      }
+    };
+
+    folderLink.addEventListener('pointerdown', (e) => {
+      startX = e.clientX;
+      startY = e.clientY;
+      wasDragged = false;
+    });
+
+    folderLink.addEventListener('pointermove', (e) => {
+      if (Math.hypot(e.clientX - startX, e.clientY - startY) > 6) {
+        wasDragged = true;
+      }
+    });
+
+    folderLink.addEventListener('mouseenter', updateInspector);
+    folderLink.addEventListener('focus', updateInspector);
+
+    folderLink.addEventListener('click', (e) => {
+      if (wasDragged) {
+        e.preventDefault();
+        wasDragged = false;
       }
     });
   });

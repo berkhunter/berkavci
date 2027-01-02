@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vaka Çalışması — berk.hntr</title>
+  <meta name="description" content="berk.hntr proje vaka çalışması.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Caveat:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="case-page">
+  <!-- Üstte Ortalı Dock (Ana Sayfadakiyle Aynı Hover & İkonlar) -->
+  <nav id="floating-dock" class="floating-dock-wrap case-dock-wrap" aria-label="Ana gezinme">
+    <div class="floating-dock">
+      <a href="index.html#hero-desktop" class="dock-item" aria-label="Ana Sayfa">
+        <span class="dock-squircle dock-home">B</span>
+        <span class="dock-tooltip">Ana Sayfa</span>
+      </a>
+      <span class="dock-divider" aria-hidden="true"></span>
+      <a href="index.html#pillar-stack" class="dock-item" aria-label="Süper Güçler">
+        <span class="dock-squircle dock-work">
+          <i class="bi bi-folder-fill" aria-hidden="true"></i>
+        </span>
+        <span class="dock-tooltip">Süper Güçler</span>
+      </a>
+      <a href="index.html#trophies" class="dock-item" aria-label="Trophies">
+        <span class="dock-squircle dock-trophies">
+          <i class="bi bi-stars" aria-hidden="true"></i>
+        </span>
+        <span class="dock-tooltip">Trophies</span>
+      </a>
+      <a href="index.html#about" class="dock-item" aria-label="about-me.txt">
+        <span class="dock-squircle dock-about">
+          <i class="bi bi-heart-fill" aria-hidden="true"></i>
+        </span>
+        <span class="dock-tooltip">Hakkımda</span>
+      </a>
+      <a href="index.html#archives" class="dock-item" aria-label="Arşivler">
+        <span class="dock-squircle dock-calendar">
+          <span id="dock-cal-day" class="cal-day">CMT</span>
+          <span id="dock-cal-date" class="cal-date">2</span>
+        </span>
+        <span class="dock-tooltip">Arşivler</span>
+      </a>
+      <a href="index.html#contact" class="dock-item" aria-label="İletişim">
+        <span class="dock-squircle dock-contact">
+          <i class="bi bi-person-lines-fill" aria-hidden="true"></i>
+        </span>
+        <span class="dock-tooltip">İletişim</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Vaka Çalışması İçeriği -->
+  <main class="case-main">
+    <div class="case-container">
+      <header class="case-header">
+        <span class="case-eyebrow">VAKA ÇALIŞMASI</span>
+        <div class="case-title-row">
+          <h1 id="case-title" class="case-title">Aurora UI</h1>
+          <span id="case-badge" class="case-badge">örnek vaka</span>
+        </div>
+        <p id="case-summary" class="case-summary">
+          Çok markalı web uygulamaları için token tabanlı, erişilebilir ve hafif bileşen mimarisi. (Örnek içerik)
+        </p>
+      </header>
+
+      <!-- Soru Kutusu -->
+      <section class="case-ask-wrap" aria-label="Proje hakkında soru sor">
+        <form id="case-ask-form" class="case-ask-pill" novalidate>
+          <label for="case-question-input" class="visually-hidden">Bu proje hakkında bir şey sor</label>
+          <input id="case-question-input" type="text" class="case-ask-input" placeholder="Bu proje hakkında bir şey sor" autocomplete="off">
+          <button type="submit" class="case-ask-submit" aria-label="Soruyu gönder">
+            <i class="bi bi-arrow-up" aria-hidden="true"></i>
+          </button>
+        </form>
+        <p class="case-ask-note">
+          Cevaplar <code>projects.json</code> içindeki hazır soru-cevaplardan gelir; canlı yapay zekâ kullanılmaz.
+        </p>
+      </section>
+
+      <!-- İki Seçenek Kartı -->
+      <section class="case-modes-grid" aria-label="Okuma modu seçimi">
+        <button id="mode-chat-btn" type="button" class="case-mode-card case-mode-chat" aria-pressed="false">
+          <strong class="case-mode-title">Sohbet ederek gez</strong>
+          <span class="case-mode-desc">
+            Hikâye mesaj mesaj açılır. Ne zaman devam edeceğine sen karar verir, istediğin an soru sorabilirsin.
+          </span>
+        </button>
+
+        <button id="mode-full-btn" type="button" class="case-mode-card case-mode-full" aria-pressed="false">
+          <strong class="case-mode-title">Tüm vakayı oku</strong>
+          <span class="case-mode-desc">
+            Tüm mesajları tek seferde yükle ve bir makale gibi baştan sona oku.
+          </span>
+        </button>
+      </section>
+
+      <!-- Dinamik Mesaj / Makale / Soru-Cevap Alanı -->
+      <section id="case-thread" class="case-thread" aria-live="polite" hidden></section>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  <script src="js/case.js"></script>
+</body>
+
+</html>
