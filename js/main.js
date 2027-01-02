@@ -238,20 +238,28 @@
   }
 
   function startPlayback() {
-    if (!audioEl || hasAudioError) {
-      renderMusicUI();
-      return;
-    }
+    if (!audioEl) return;
+    hasAudioError = false;
 
-    if (audioEl.currentTime < START_OFFSET_SEC || audioEl.currentTime >= START_OFFSET_SEC + DURATION_SEC) {
-      audioEl.currentTime = START_OFFSET_SEC;
-    }
+    const seekToStartIfNeeded = () => {
+      if (audioEl.readyState >= 1 && (audioEl.currentTime < START_OFFSET_SEC || audioEl.currentTime >= START_OFFSET_SEC + DURATION_SEC)) {
+        try {
+          audioEl.currentTime = START_OFFSET_SEC;
+        } catch (_) {
+          // ignore seek before metadata
+        }
+      }
+    };
+
+    seekToStartIfNeeded();
 
     const playPromise = audioEl.play();
     if (playPromise && typeof playPromise.then === 'function') {
       playPromise
         .then(() => {
+          seekToStartIfNeeded();
           isPlaying = true;
+          hasAudioError = false;
           renderMusicUI();
         })
         .catch(() => {
@@ -267,10 +275,15 @@
 
   if (audioEl) {
     audioEl.addEventListener('loadedmetadata', () => {
+      hasAudioError = false;
       if (audioEl.duration >= START_OFFSET_SEC && audioEl.currentTime < START_OFFSET_SEC) {
         audioEl.currentTime = START_OFFSET_SEC;
         renderMusicUI();
       }
+    });
+
+    audioEl.addEventListener('canplay', () => {
+      hasAudioError = false;
     });
 
     audioEl.addEventListener('timeupdate', () => {
