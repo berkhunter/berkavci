@@ -177,10 +177,24 @@
   });
 
   /* ------------------------------------------------------------------------
-     4. Minik Plak Çalar: Ferdi Özbeğen - Piyanist (30 sn Önizleme, HTML Audio)
+     4. Minik Plak Çalar: Çoklu Parça Desteği (30 sn Önizleme, HTML Audio)
      ------------------------------------------------------------------------ */
+  const TRACKS = [
+    {
+      title: 'Piyanist',
+      artist: 'Ferdi Özbeğen',
+      src: 'assets/piyanist.mp3',
+      cover: 'assets/ferdi-cover.png',
+      alt: 'Ferdi Özbeğen albüm kapağı',
+      startOffset: 60,
+    },
+  ];
+
   const musicWidget = document.querySelector('.music-widget');
   const audioEl = document.getElementById('music-audio');
+  const coverImgEl = document.getElementById('music-cover-img');
+  const titleTextEl = document.getElementById('music-title-el');
+  const artistTextEl = document.getElementById('music-artist-el');
   const playBtn = document.getElementById('music-play');
   const backBtn = document.getElementById('music-back');
   const forwardBtn = document.getElementById('music-forward');
@@ -192,10 +206,14 @@
   const remainingEl = document.getElementById('music-remaining');
   const barFill = document.getElementById('music-bar-fill');
 
-  const START_OFFSET_SEC = 60;
   const DURATION_SEC = 30;
+  let trackIndex = 0;
   let isPlaying = false;
   let hasAudioError = false;
+
+  function getCurrentTrack() {
+    return TRACKS[trackIndex] || TRACKS[0];
+  }
 
   function formatSec(sec) {
     const s = Math.max(0, Math.floor(sec));
@@ -205,8 +223,9 @@
   }
 
   function renderMusicUI() {
+    const offset = getCurrentTrack().startOffset || 0;
     const rawTime = audioEl ? audioEl.currentTime || 0 : 0;
-    const currentSec = Math.max(0, Math.min(DURATION_SEC, rawTime - START_OFFSET_SEC));
+    const currentSec = Math.max(0, Math.min(DURATION_SEC, rawTime - offset));
     if (elapsedEl) elapsedEl.textContent = formatSec(currentSec);
     if (remainingEl) remainingEl.textContent = `-${formatSec(DURATION_SEC - currentSec)}`;
     if (barFill) barFill.style.width = `${(currentSec / DURATION_SEC) * 100}%`;
@@ -226,12 +245,38 @@
     }
   }
 
+  function loadTrack(index, autoPlay = false) {
+    trackIndex = (index + TRACKS.length) % TRACKS.length;
+    const track = getCurrentTrack();
+    hasAudioError = false;
+
+    if (titleTextEl) titleTextEl.textContent = track.title;
+    if (artistTextEl) artistTextEl.textContent = track.artist;
+    if (coverImgEl) {
+      coverImgEl.src = track.cover;
+      coverImgEl.alt = track.alt;
+    }
+    if (audioEl) {
+      audioEl.pause();
+      audioEl.src = track.src;
+      audioEl.load();
+    }
+
+    isPlaying = false;
+    renderMusicUI();
+
+    if (autoPlay) {
+      startPlayback();
+    }
+  }
+
   function stopPlayback(reset = false) {
+    const offset = getCurrentTrack().startOffset || 0;
     isPlaying = false;
     if (audioEl) {
       audioEl.pause();
       if (reset) {
-        audioEl.currentTime = START_OFFSET_SEC;
+        audioEl.currentTime = offset;
       }
     }
     renderMusicUI();
@@ -240,11 +285,12 @@
   function startPlayback() {
     if (!audioEl) return;
     hasAudioError = false;
+    const offset = getCurrentTrack().startOffset || 0;
 
     const seekToStartIfNeeded = () => {
-      if (audioEl.readyState >= 1 && (audioEl.currentTime < START_OFFSET_SEC || audioEl.currentTime >= START_OFFSET_SEC + DURATION_SEC)) {
+      if (audioEl.readyState >= 1 && (audioEl.currentTime < offset || audioEl.currentTime >= offset + DURATION_SEC)) {
         try {
-          audioEl.currentTime = START_OFFSET_SEC;
+          audioEl.currentTime = offset;
         } catch (_) {
           // ignore seek before metadata
         }
@@ -276,8 +322,9 @@
   if (audioEl) {
     audioEl.addEventListener('loadedmetadata', () => {
       hasAudioError = false;
-      if (audioEl.duration >= START_OFFSET_SEC && audioEl.currentTime < START_OFFSET_SEC) {
-        audioEl.currentTime = START_OFFSET_SEC;
+      const offset = getCurrentTrack().startOffset || 0;
+      if (audioEl.duration >= offset && audioEl.currentTime < offset) {
+        audioEl.currentTime = offset;
         renderMusicUI();
       }
     });
@@ -287,7 +334,8 @@
     });
 
     audioEl.addEventListener('timeupdate', () => {
-      if (audioEl.currentTime >= START_OFFSET_SEC + DURATION_SEC) {
+      const offset = getCurrentTrack().startOffset || 0;
+      if (audioEl.currentTime >= offset + DURATION_SEC) {
         stopPlayback(true);
         return;
       }
@@ -317,21 +365,20 @@
 
   if (backBtn) {
     backBtn.addEventListener('click', () => {
-      if (!audioEl || hasAudioError) return;
-      audioEl.currentTime = Math.max(START_OFFSET_SEC, audioEl.currentTime - 10);
-      renderMusicUI();
+      if (TRACKS.length > 1) {
+        loadTrack(trackIndex - 1, isPlaying);
+      } else {
+        stopPlayback(true);
+      }
     });
   }
 
   if (forwardBtn) {
     forwardBtn.addEventListener('click', () => {
-      if (!audioEl || hasAudioError) return;
-      const nextTime = audioEl.currentTime + 10;
-      if (nextTime >= START_OFFSET_SEC + DURATION_SEC) {
-        stopPlayback(true);
+      if (TRACKS.length > 1) {
+        loadTrack(trackIndex + 1, isPlaying);
       } else {
-        audioEl.currentTime = nextTime;
-        renderMusicUI();
+        stopPlayback(true);
       }
     });
   }

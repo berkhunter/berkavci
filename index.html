@@ -92,7 +92,7 @@
           <section class="glass-widget music-widget" aria-label="Plak çalar">
             <audio id="music-audio" src="assets/piyanist.mp3" preload="metadata"></audio>
             <div class="music-cover-wrap">
-              <img src="assets/ferdi-cover.png" alt="Ferdi Özbeğen albüm kapağı" class="music-cover" width="96" height="96">
+              <img id="music-cover-img" src="assets/ferdi-cover.png" alt="Ferdi Özbeğen albüm kapağı" class="music-cover" width="96" height="96">
               <div class="vinyl-disc" aria-hidden="true">
                 <span class="vinyl-center"></span>
               </div>
@@ -102,18 +102,18 @@
                 <span class="music-pill">30 sn önizleme</span>
                 <span id="music-status" class="music-status">Hazır</span>
               </div>
-              <h2 class="music-title">Piyanist</h2>
-              <p class="music-artist">Ferdi Özbeğen</p>
+              <h2 id="music-title-el" class="music-title">Piyanist</h2>
+              <p id="music-artist-el" class="music-artist">Ferdi Özbeğen</p>
               <div class="music-controls">
-                <button id="music-back" type="button" class="music-btn" aria-label="10 saniye geri">
+                <button id="music-back" type="button" class="music-btn" aria-label="Önceki parça">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 17l-5-5 5-5M18 17l-5-5 5-5" /></svg>
                 </button>
-                <button id="music-play" type="button" class="music-btn music-btn-play" aria-label="Piyanist parçasını çal veya duraklat" aria-pressed="false">
+                <button id="music-play" type="button" class="music-btn music-btn-play" aria-label="Parçayı çal veya duraklat" aria-pressed="false">
                   <svg id="icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4" /></svg>
                   <svg id="icon-pause" class="d-none" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" /><rect x="14" y="4" width="4" height="16" /></svg>
                   <span id="music-play-label">Çal</span>
                 </button>
-                <button id="music-forward" type="button" class="music-btn" aria-label="10 saniye ileri">
+                <button id="music-forward" type="button" class="music-btn" aria-label="Sonraki parça">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 17l5-5-5-5M6 17l5-5-5-5" /></svg>
                 </button>
               </div>

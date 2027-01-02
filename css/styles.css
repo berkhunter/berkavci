@@ -631,7 +631,8 @@ a {
   }
 
   .music-widget {
-    width: 330px;
+    width: 320px;
+    height: 150px;
   }
 
   .weather-widget {
@@ -3168,4 +3169,13 @@ body.case-page {
   font-size: 15px;
   line-height: 24px;
   color: var(--text-body);
+}
+
+/* Muzik calar boyutu */
+@media (min-width: 768px) {
+  .music-widget {
+    width: 320px;
+    height: 150px;
+    padding: 12px 14px;
+  }
 }
