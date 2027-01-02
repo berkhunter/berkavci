@@ -238,9 +238,15 @@ a {
   .hero-desktop {
     position: sticky;
     top: 0;
+    min-height: 100dvh;
+    padding-bottom: 104px;
+  }
+}
+
+@media (min-width: 992px) and (min-height: 820px) {
+  .hero-desktop {
     height: 100dvh;
     overflow: hidden;
-    padding-bottom: 104px;
   }
 }
 
@@ -321,7 +327,7 @@ a {
   align-items: flex-start;
   will-change: transform;
   position: relative;
-  z-index: 4;
+  z-index: 6;
 }
 
 .desktop-right {
@@ -720,12 +726,7 @@ body.is-ready .hero-line-3 {
   gap: 14px;
   padding: 14px;
   width: 100%;
-}
-
-@media (min-width: 768px) {
-  .music-widget {
-    width: 330px;
-  }
+  flex-shrink: 0;
 }
 
 .music-cover-wrap {
